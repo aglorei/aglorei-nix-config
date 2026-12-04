@@ -1,0 +1,29 @@
+<!-- markdownlint-disable MD013 -->
+# home-manager modules
+
+User-level configuration, exported from the flake as `outputs.homeModules.<name>`.
+
+## The portability boundary
+
+| Module | Runs on | Contents |
+|---|---|---|
+| [`dev/`](dev/default.nix) | Linux **and** macOS | Shell (zsh, oh-my-zsh, starship), git/gpg/ssh, Neovim (LazyVim), tmux, CLI/TUI tools and their configs |
+| [`desktop/`](desktop/default.nix) | Linux only | Hyprland user settings, Noctalia shell, GUI apps (WezTerm, Firefox) |
+
+`dev/` is the long-lived asset: it is what makes the work MacBook and `armin` feel the same in a terminal. Anything that only makes sense on Linux goes in `desktop/` or behind `pkgs.stdenv.hostPlatform.isLinux`. CI evaluates the macOS profile to catch leaks. Rationale: [ADR 0003](../../docs/adr/0003-portable-dev-profile.md).
+
+## Layout of `dev/`
+
+| File | Contents |
+|---|---|
+| [`packages.nix`](dev/packages.nix) | CLI tools, fonts, btop/fastfetch configs |
+| [`shell.nix`](dev/shell.nix) | zsh, aliases, oh-my-zsh, starship prompt |
+| [`git.nix`](dev/git.nix) | git identity and signing, gpg-agent, ssh |
+| [`editor.nix`](dev/editor.nix) | Neovim and the LazyVim config in [`assets/nvim/`](dev/assets/nvim) |
+| [`terminal.nix`](dev/terminal.nix) | tmux and WezTerm configs |
+| [`assets/`](dev/assets) | Plain config files deployed as-is (Lua, TOML, themes) |
+
+## How it is applied
+
+- **On `armin`**: home-manager runs as a NixOS module, so `nixos-rebuild switch` updates system and home together, and a rollback covers both.
+- **On macOS**: standalone home-manager (`home-manager switch --flake`). See [the macOS guide](../../docs/guides/macos-setup.md).

@@ -1,0 +1,17 @@
+<!-- markdownlint-disable MD013 -->
+# Architecture decision records
+
+An ADR captures one decision: the situation that forced it, what was chosen, what was rejected, and what it costs. They answer "why is it like this?" months later.
+
+| ADR | Decision | Status |
+|---|---|---|
+| [0001](0001-record-architecture-decisions.md) | Record decisions as ADRs | Accepted |
+| [0002](0002-nixos-as-linux-distribution.md) | NixOS as the Linux distribution | Accepted |
+| [0003](0003-portable-dev-profile.md) | Portable dev profile shared with macOS | Accepted |
+| [0004](0004-encrypted-btrfs-disk-layout-with-disko.md) | LUKS2 + btrfs subvolumes, declared with disko | Accepted |
+| [0005](0005-root-impermanence.md) | Wipe the root filesystem on every boot | Accepted |
+| [0006](0006-cosmic-and-hyprland-noctalia-sessions.md) | COSMIC and Hyprland + Noctalia side by side | Accepted |
+| [0007](0007-kernel-and-hardware-support.md) | Newest kernel, nixos-hardware module, `xe` driver | Accepted |
+| [0008](0008-defer-secure-boot-and-tpm-unlock.md) | Defer Secure Boot and TPM unlock | Accepted |
+
+New ADRs copy [`template.md`](template.md) and take the next number. Accepted ADRs are not rewritten; a changed decision gets a new ADR marked "Supersedes NNNN", and the old one's status changes to "Superseded by NNNN".
