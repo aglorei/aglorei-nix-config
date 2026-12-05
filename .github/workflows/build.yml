@@ -1,0 +1,42 @@
+---
+name: build
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: 0 6 * * 3
+
+jobs:
+  # Job name is a required status check on main; keep it in sync with
+  # the ruleset in aglorei/aglorei-infra-github.
+  yamllint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - run: pip install --user yamllint
+
+      - run: yamllint --format github --strict .
+
+  nix-flake-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: DeterminateSystems/nix-installer-action@v22
+
+      # Evaluates every NixOS configuration and module
+      - run: nix flake check
+
+      # flake check skips homeConfigurations; evaluating the macOS profile
+      # catches Linux-only options leaking into modules/home/dev
+      - run: >-
+          nix eval --raw
+          '.#homeConfigurations."aglorei@macbookpro".activationPackage.drvPath'

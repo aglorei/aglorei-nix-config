@@ -1,0 +1,40 @@
+{
+  inputs,
+  outputs,
+  ...
+}: {
+  imports = [
+    inputs.disko.nixosModules.disko
+    inputs.impermanence.nixosModules.impermanence
+    inputs.home-manager.nixosModules.home-manager
+    # Framework's documented module for the Laptop 13 Pro (Intel Core Ultra Series 3)
+    inputs.nixos-hardware.nixosModules.framework-intel-core-ultra-series3
+
+    outputs.nixosModules.base
+    outputs.nixosModules.impermanence
+    outputs.nixosModules.laptop
+    outputs.nixosModules.desktop
+
+    ./disko.nix
+    ./hardware-configuration.nix
+    ./persistence.nix
+  ];
+
+  networking.hostName = "armin";
+
+  # Hibernation: resume from the swapfile inside the encrypted btrfs volume.
+  # The offset is only known after install; see docs/guides/install.md
+  # ("Enable hibernation") and uncomment once filled in.
+  # boot.resumeDevice = "/dev/mapper/cryptroot";
+  # boot.kernelParams = ["resume_offset=<offset>"];
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = {inherit inputs outputs;};
+    users.aglorei = import ../../home/aglorei/armin.nix;
+  };
+
+  # Set once at install; never change. See https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion
+  system.stateVersion = "26.11";
+}
