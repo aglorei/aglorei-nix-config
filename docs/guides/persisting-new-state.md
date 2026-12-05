@@ -31,10 +31,25 @@ sudo nixos-rebuild switch --flake .#armin
 findmnt /var/lib/<service>   # should show a bind mount from /persist
 ```
 
+### Ownership: the one trap
+
+Impermanence creates each persisted directory as `root:root` with mode `0755` unless told otherwise, and its bind mount hides whatever NixOS created underneath. If a service runs as its own user (check with `ls -ld /var/lib/<service>` before persisting), declare the owner:
+
+```nix
+{
+  directory = "/var/lib/<service>";
+  user = "<service-user>";
+  group = "<service-group>";
+  mode = "0750";
+}
+```
+
+Forgetting this breaks the service, sometimes badly: the first install persisted `/var/lib/cosmic-greeter` as root-owned, and the login screen crashed in a loop, leaving a black screen. If you hit something like this, `chown` the directory under `/persist` to the right owner, then fix the declaration.
+
 ## 4. Confirm across a reboot
 
 Reboot and check that the setting or pairing survived.
 
 ## Should it persist at all?
 
-Persist state that is **expensive to recreate or user-chosen** (pairings, enrolled fingerprints, saved networks, keys). Don't persist caches or anything NixOS regenerates from the configuration; if a setting can be declared in Nix instead, prefer that.
+Persist state that is **expensive to recreate or user-chosen** (pairings, enrolled fingerprints, saved networks, keys). Don't persist caches or anything NixOS regenerates from the configuration; if a setting can be declared in Nix instead, prefer that. For example, `/var/lib/cosmic-greeter` only remembers the last user to log in, so it isn't persisted at all.
