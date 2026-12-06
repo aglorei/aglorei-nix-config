@@ -25,8 +25,8 @@
   # Hibernation: resume from the swapfile inside the encrypted btrfs volume.
   # The offset is only known after install; see docs/guides/install.md
   # ("Enable hibernation") and uncomment once filled in.
-  # boot.resumeDevice = "/dev/mapper/cryptroot";
-  # boot.kernelParams = ["resume_offset=<offset>"];
+  boot.resumeDevice = "/dev/mapper/cryptroot";
+  boot.kernelParams = ["resume_offset=533760"];
 
   home-manager = {
     useGlobalPkgs = true;
