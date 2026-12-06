@@ -23,8 +23,8 @@
   networking.hostName = "armin";
 
   # Hibernation: resume from the swapfile inside the encrypted btrfs volume.
-  # The offset is only known after install; see docs/guides/install.md
-  # ("Enable hibernation") and uncomment once filled in.
+  # resume_offset is the swapfile's physical location, so it changes only if
+  # the swapfile is recreated; see docs/guides/install.md ("Enable hibernation").
   boot.resumeDevice = "/dev/mapper/cryptroot";
   boot.kernelParams = ["resume_offset=533760"];
 
