@@ -48,6 +48,27 @@ When moving to a new NixOS release (for example 26.11 → 27.05), change the `ni
 
 A rollback changes what is running, not the repo. Fix or revert the commit afterwards, or the next rebuild reapplies the broken change.
 
+## Free disk space
+
+[`modules/nixos/base.nix`](../../modules/nixos/base.nix) already collects garbage weekly, deleting generations older than 30 days. To reclaim space now, delete old generations and the store paths only they used:
+
+```sh
+sudo nix-collect-garbage --delete-older-than 7d   # system generations (includes home-manager on armin)
+nix-collect-garbage --delete-older-than 7d        # your own profiles, which can also keep store paths alive
+sudo /run/current-system/bin/switch-to-configuration boot   # drop deleted generations from the boot menu
+```
+
+To keep only the current generation, use `--delete-old` instead of `--delete-older-than 7d`. That removes every rollback target, including the boot menu entries, so do it only once the current generation has proven itself.
+
+Check the result:
+
+```sh
+nixos-rebuild list-generations
+df --human-readable /nix
+```
+
+Garbage collection doesn't touch `old_roots/` (see below); those are pruned by the root wipe after 30 days.
+
 ## Recover a file from a previous root
 
 The [root wipe](../concepts/impermanence.md) keeps each previous root for 30 days:
