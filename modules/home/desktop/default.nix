@@ -3,6 +3,7 @@
     ./apps.nix
     ./hyprland.nix
     ./noctalia.nix
+    ./theme.nix
     inputs.zen-browser.homeModules.beta
   ];
 
@@ -22,7 +23,17 @@
       # Install and enable Widevine without a prompt; Apple Music's web player
       # (see ./apps.nix) and other streaming sites need it
       EncryptedMediaExtensions.Enabled = true;
+      # Noir browser theme from cosmic-noir-theme (docs/adr/0013-noir-theme.md)
+      ExtensionSettings."{30234fd2-2c93-48ff-8fe7-7ee72115a017}" = {
+        installation_mode = "force_installed";
+        install_url = "https://addons.mozilla.org/firefox/downloads/latest/cosmic-noir-theme/latest.xpi";
+      };
       Preferences = {
+        # Select the Noir theme on a fresh profile; still switchable in Settings
+        "extensions.activeThemeID" = {
+          Value = "{30234fd2-2c93-48ff-8fe7-7ee72115a017}";
+          Status = "default";
+        };
         # Format dates and times on web pages with LC_TIME (24-hour) rather
         # than the browser's en-US default
         "intl.regional_prefs.use_os_locales" = {
