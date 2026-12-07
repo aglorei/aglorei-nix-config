@@ -25,6 +25,15 @@
 
     # Hardware quirks are fixed on master; there are no release branches.
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+
+    # Zen is not in nixpkgs. The beta package fetches Zen's official release
+    # builds; upstream recommends unstable so its Firefox base stays current.
+    # See docs/adr/0009-zen-browser-from-community-flake.md.
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.home-manager.follows = "home-manager";
+    };
   };
 
   outputs = {

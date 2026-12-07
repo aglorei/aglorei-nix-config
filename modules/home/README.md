@@ -8,7 +8,7 @@ User-level configuration, exported from the flake as `outputs.homeModules.<name>
 | Module | Runs on | Contents |
 |---|---|---|
 | [`dev/`](dev/default.nix) | Linux **and** macOS | Shell (zsh, oh-my-zsh, starship), git/gpg/ssh, Neovim (LazyVim), tmux, CLI/TUI tools and their configs |
-| [`desktop/`](desktop/default.nix) | Linux only | Hyprland user settings, Noctalia shell, GUI apps (WezTerm, Firefox) |
+| [`desktop/`](desktop/default.nix) | Linux only | Hyprland user settings, Noctalia shell, GUI apps (WezTerm, Zen) |
 
 `dev/` is the long-lived asset: it is what makes the work MacBook and `armin` feel the same in a terminal. Anything that only makes sense on Linux goes in `desktop/` or behind `pkgs.stdenv.hostPlatform.isLinux`. CI evaluates the macOS profile to catch leaks. Rationale: [ADR 0003](../../docs/adr/0003-portable-dev-profile.md).
 
