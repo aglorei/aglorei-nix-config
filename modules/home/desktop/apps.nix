@@ -1,9 +1,9 @@
 # Everyday GUI apps. Services with no official Linux client run in Zen
 # instead of a third-party wrapper:
 #   - WhatsApp: https://web.whatsapp.com
-#   - Apple Music: https://music.apple.com (needs DRM, enabled below). Cider 2
-#     (`pkgs.cider-2`) is the fallback if the web player falls short; it is
-#     paid, closed source, and third-party.
+#   - Apple Music: https://music.apple.com (needs DRM, enabled in
+#     ./default.nix). Cider 2 (`pkgs.cider-2`) is the fallback if the web
+#     player falls short; it is paid, closed source, and third-party.
 {
   lib,
   pkgs,
@@ -29,10 +29,6 @@ in {
     pkgs.carlito
     pkgs.liberation_ttf
   ];
-
-  # Install and enable Widevine without a prompt; Apple Music's web player
-  # and other streaming sites need it
-  programs.zen-browser.policies.EncryptedMediaExtensions.Enabled = true;
 
   programs.mpv = {
     enable = true;

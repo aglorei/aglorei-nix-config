@@ -11,7 +11,6 @@
       # Client
       pkgs.awscli2
       pkgs.azure-cli
-      # Self-updater is disabled by the nixpkgs wrapper; updates come with flake.lock
       pkgs.claude-code
       pkgs.gh
       pkgs.github-copilot-cli
