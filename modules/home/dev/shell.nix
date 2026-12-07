@@ -1,8 +1,23 @@
-{pkgs, ...}: {
+{pkgs, ...}: let
+  noir = import ./theme/palette.nix;
+in {
   programs.starship = {
     enable = true;
     settings = {
       add_newline = false;
+      # Remap the color names starship's default styles use onto Noir
+      palette = "noir";
+      palettes.noir = {
+        black = noir.black;
+        red = noir.red;
+        green = noir.sage;
+        yellow = noir.khaki;
+        blue = noir.greysage;
+        purple = noir.ember;
+        cyan = noir.greysage;
+        white = noir.fg;
+        orange = noir.orange;
+      };
       aws.symbol = "  ";
       buf.symbol = " ";
       c.symbol = " ";
@@ -92,6 +107,16 @@
       zig.symbol = " ";
       gradle.symbol = " ";
     };
+  };
+
+  # Noir syntax theme, vendored from cosmic-noir-theme
+  programs.bat = {
+    enable = true;
+    themes.noir = {
+      src = ./assets/bat;
+      file = "Noir.tmTheme";
+    };
+    config.theme = "noir";
   };
 
   programs.zsh = {
