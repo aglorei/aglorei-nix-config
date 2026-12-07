@@ -1,0 +1,27 @@
+<!-- markdownlint-disable MD013 -->
+# Apply the Noir theme in COSMIC
+
+COSMIC's appearance is not managed by this repo ([ADR 0013](../adr/0013-noir-theme.md)); it is imported once in COSMIC Settings and stays in `~/.config/cosmic`, which survives reboots. Repeat this after a reinstall or a new user profile.
+
+Everything else (Ghostty, Neovim, Noctalia, GTK icons, Zen) is themed by the configuration itself after a rebuild.
+
+## 1. Import the theme
+
+1. Download `Noir.zip` from the [cosmic-noir-theme releases](https://github.com/atraxsrc/cosmic-noir-theme/releases/latest).
+2. In COSMIC, open **Settings → Desktop → Appearance**, choose **Dark**, then **Import**, and pick `Noir.zip` (COSMIC 1.12 or later; on older versions, pick `cosmic/Noir.ron` from the repository instead).
+
+## 2. Restore the fonts
+
+The import sets the theme's own fonts (Maple). Set them back under **Settings → Desktop → Appearance → Fonts**:
+
+- **Interface:** Mononoki Nerd Font Propo
+- **Monospace:** Mononoki Nerd Font Mono
+
+## 3. Choose the icons
+
+The rebuild already installs the Cosmic-Noir-Dark icon theme. Under **Settings → Desktop → Appearance → Icons**, choose **Cosmic-Noir-Dark**, then restart open apps.
+
+## Verify
+
+- The panel and windows are charcoal with an orange accent.
+- `fc-match sans-serif` reports Mononoki Nerd Font Propo.

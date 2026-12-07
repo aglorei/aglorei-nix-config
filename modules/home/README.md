@@ -7,8 +7,8 @@ User-level configuration, exported from the flake as `outputs.homeModules.<name>
 
 | Module | Runs on | Contents |
 |---|---|---|
-| [`dev/`](dev/default.nix) | Linux **and** macOS | Shell (zsh, oh-my-zsh, starship), git/gpg/ssh, Neovim (LazyVim), tmux, CLI/TUI tools (including Claude Code) and their configs |
-| [`desktop/`](desktop/default.nix) | Linux only | Hyprland user settings, Noctalia shell, GUI apps (WezTerm, Zen, chat clients, LibreOffice, mpv) and default apps |
+| [`dev/`](dev/default.nix) | Linux **and** macOS | Shell (zsh, oh-my-zsh, starship, zoxide), git/gpg/ssh, Neovim (LazyVim), tmux, CLI/TUI tools (including Claude Code) and their configs |
+| [`desktop/`](desktop/default.nix) | Linux only | Hyprland user settings, Noctalia shell, Noir GTK icons, GUI apps (Ghostty, Zen, chat clients, LibreOffice, mpv) and default apps |
 
 `dev/` is the long-lived asset: it is what makes the work MacBook and `armin` feel the same in a terminal. Anything that only makes sense on Linux goes in `desktop/` or behind `pkgs.stdenv.hostPlatform.isLinux`. CI evaluates the macOS profile to catch leaks. Rationale: [ADR 0003](../../docs/adr/0003-portable-dev-profile.md).
 
@@ -20,7 +20,8 @@ User-level configuration, exported from the flake as `outputs.homeModules.<name>
 | [`shell.nix`](dev/shell.nix) | zsh, aliases, oh-my-zsh, starship prompt |
 | [`git.nix`](dev/git.nix) | git identity and signing, gpg-agent, ssh |
 | [`editor.nix`](dev/editor.nix) | Neovim and the LazyVim config in [`assets/nvim/`](dev/assets/nvim) |
-| [`terminal.nix`](dev/terminal.nix) | tmux and WezTerm configs |
+| [`terminal.nix`](dev/terminal.nix) | tmux and Ghostty configs |
+| [`theme/palette.nix`](dev/theme/palette.nix) | Noir colors for configs written in Nix |
 | [`assets/`](dev/assets) | Plain config files deployed as-is (Lua, TOML, themes) |
 
 ## How it is applied
