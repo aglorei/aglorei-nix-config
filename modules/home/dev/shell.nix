@@ -121,7 +121,13 @@
     syntaxHighlighting.enable = true;
     oh-my-zsh = {
       enable = true;
-      plugins = ["git" "fasd" "fzf"];
+      plugins = ["git" "fzf"];
     };
+  };
+
+  # Frecency directory jumping: `z <query>`, or `zi` to pick with fzf
+  programs.zoxide = {
+    enable = true;
+    enableZshIntegration = true;
   };
 }
