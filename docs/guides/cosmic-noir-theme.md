@@ -27,7 +27,7 @@ COSMIC Terminal is not installed ([ADR 0012](../adr/0012-ghostty-as-terminal-emu
 
 ## 5. Add the resource monitor to the dock
 
-The rebuild installs the [Minimon](https://github.com/cosmic-utils/minimon-applet) applet (CPU, memory, network, disk, and GPU usage), but COSMIC's dock layout is not managed by this repo either. Under **Settings → Desktop → Dock → Configure dock applets**, choose **Add applet**, pick **Minimon**, and drag it where you want it. Click the applet to choose which metrics it shows.
+The rebuild installs the [Minimon](https://github.com/cosmic-utils/cosmic-ext-applet-minimon) applet (CPU, memory, network, disk, and GPU usage), but COSMIC's dock layout is not managed by this repo either. Under **Settings → Desktop → Dock → Configure dock applets**, choose **Add applet**, pick **Minimon**, and drag it where you want it. Click the applet to choose which metrics it shows.
 
 ## Verify
 

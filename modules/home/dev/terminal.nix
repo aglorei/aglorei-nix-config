@@ -14,7 +14,6 @@
     settings = {
       theme = "Noir";
       font-family = "Mononoki Nerd Font Mono";
-      # One step below Ghostty's default of 13; Ctrl+0 resets to this
       font-size = 12;
       background-opacity = 0.95;
       background-blur = 20;
