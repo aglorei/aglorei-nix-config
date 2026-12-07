@@ -13,5 +13,6 @@ An ADR captures one decision: the situation that forced it, what was chosen, wha
 | [0006](0006-cosmic-and-hyprland-noctalia-sessions.md) | COSMIC and Hyprland + Noctalia side by side | Accepted |
 | [0007](0007-kernel-and-hardware-support.md) | Newest kernel, nixos-hardware module, `xe` driver | Accepted |
 | [0008](0008-defer-secure-boot-and-tpm-unlock.md) | Defer Secure Boot and TPM unlock | Accepted |
+| [0009](0009-zen-browser-from-community-flake.md) | Zen as the default browser, from a community flake | Accepted |
 
 New ADRs copy [`template.md`](template.md) and take the next number. Accepted ADRs are not rewritten; a changed decision gets a new ADR marked "Supersedes NNNN", and the old one's status changes to "Superseded by NNNN".
