@@ -16,5 +16,7 @@ An ADR captures one decision: the situation that forced it, what was chosen, wha
 | [0009](0009-zen-browser-from-community-flake.md) | Zen as the default browser, from a community flake | Accepted |
 | [0010](0010-remap-caps-lock-with-keyd.md) | Caps Lock as Escape, remapped with keyd | Accepted |
 | [0011](0011-24-hour-time-with-en-dk-locale.md) | 24-hour time and ISO dates with `en_DK` | Accepted |
+| [0012](0012-ghostty-as-terminal-emulator.md) | Ghostty as the terminal emulator | Accepted |
+| [0013](0013-noir-theme.md) | Noir theme, vendored, with a red for errors | Accepted |
 
 New ADRs copy [`template.md`](template.md) and take the next number. Accepted ADRs are not rewritten; a changed decision gets a new ADR marked "Supersedes NNNN", and the old one's status changes to "Superseded by NNNN".

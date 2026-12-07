@@ -10,3 +10,4 @@ Step-by-step runbooks. Each assumes you're in the repo root unless it says other
 | [Persisting new state](persisting-new-state.md) | Something forgets its settings after a reboot |
 | [Firmware updates](firmware-updates.md) | Updating BIOS and device firmware |
 | [macOS setup](macos-setup.md) | Moving a Mac from `aglorei-dotfiles` to this repo |
+| [COSMIC Noir theme](cosmic-noir-theme.md) | Applying the Noir theme in COSMIC after an install |

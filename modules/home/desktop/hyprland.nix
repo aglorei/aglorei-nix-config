@@ -11,7 +11,7 @@
 
     settings = {
       "$mod" = "SUPER";
-      "$terminal" = "wezterm";
+      "$terminal" = "ghostty";
 
       # Let Hyprland pick resolution and scale for the internal panel
       monitor = [",preferred,auto,auto"];

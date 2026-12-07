@@ -1,8 +1,23 @@
-{pkgs, ...}: {
+{pkgs, ...}: let
+  noir = import ./theme/palette.nix;
+in {
   programs.starship = {
     enable = true;
     settings = {
       add_newline = false;
+      # Remap the color names starship's default styles use onto Noir
+      palette = "noir";
+      palettes.noir = {
+        black = noir.black;
+        red = noir.red;
+        green = noir.sage;
+        yellow = noir.khaki;
+        blue = noir.greysage;
+        purple = noir.ember;
+        cyan = noir.greysage;
+        white = noir.fg;
+        orange = noir.orange;
+      };
       aws.symbol = "  ";
       buf.symbol = " ";
       c.symbol = " ";
@@ -121,7 +136,13 @@
     syntaxHighlighting.enable = true;
     oh-my-zsh = {
       enable = true;
-      plugins = ["git" "fasd" "fzf"];
+      plugins = ["git" "fzf"];
     };
+  };
+
+  # Frecency directory jumping: `z <query>`, or `zi` to pick with fzf
+  programs.zoxide = {
+    enable = true;
+    enableZshIntegration = true;
   };
 }

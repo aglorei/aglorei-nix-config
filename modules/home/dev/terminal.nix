@@ -3,7 +3,25 @@
 
   home.file.".tmux.conf".source = ./assets/tmux/tmux.conf;
 
-  # Config only; the WezTerm app is installed by modules/home/desktop on Linux
-  # and outside Nix on macOS.
-  xdg.configFile."wezterm/wezterm.lua".source = ./assets/wezterm/wezterm.lua;
+  programs.ghostty = {
+    enable = true;
+    # nixpkgs' ghostty builds only on Linux; macOS installs the app outside
+    # Nix and takes only this config
+    package =
+      if pkgs.stdenv.hostPlatform.isLinux
+      then pkgs.ghostty
+      else null;
+    settings = {
+      theme = "Noir";
+      font-family = "Mononoki Nerd Font Mono";
+      background-opacity = 0.95;
+      background-blur = 20;
+      # No title bar on macOS; Hyprland draws none on Linux
+      macos-titlebar-style = "hidden";
+    };
+  };
+
+  # A plain file rather than programs.ghostty.themes, which only takes Nix
+  # attrsets; vendored from cosmic-noir-theme (docs/adr/0013-noir-theme.md)
+  xdg.configFile."ghostty/themes/Noir".source = ./assets/ghostty/Noir;
 }

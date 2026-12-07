@@ -24,7 +24,7 @@ To go back, run the same `switch` command from the `aglorei-dotfiles` checkout; 
 
 ## Differences from armin
 
-- WezTerm is installed outside Nix on macOS; only its config comes from this repo.
+- Ghostty is installed outside Nix on macOS (`brew install --cask ghostty`); only its config comes from this repo.
 - `pinentry-curses` is used for GPG; it needs an interactive terminal, so pre-cache the passphrase (`echo "test" | gpg --clearsign`) before signing commits from tools without a TTY.
 - `home.stateVersion` stays `25.05`, matching the original deployment.
 

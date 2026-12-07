@@ -50,7 +50,6 @@
       pkgs.terraform-docs
 
       # Utility
-      pkgs.fasd
       pkgs.fd
       pkgs.fzf
       pkgs.jq
