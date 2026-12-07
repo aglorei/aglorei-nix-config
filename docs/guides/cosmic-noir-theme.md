@@ -27,11 +27,20 @@ COSMIC Terminal is not installed ([ADR 0012](../adr/0012-ghostty-as-terminal-emu
 
 ## 5. Add the resource monitor to the dock
 
-The rebuild installs the [Minimon](https://github.com/cosmic-utils/cosmic-ext-applet-minimon) applet (CPU, memory, network, disk, and GPU usage), but COSMIC's dock layout is not managed by this repo either. Under **Settings → Desktop → Dock → Configure dock applets**, choose **Add applet**, pick **Minimon**, and drag it where you want it. Click the applet to choose which metrics it shows.
+The rebuild installs the [sysinfo](https://github.com/cosmic-utils/cosmic-ext-applet-sysinfo) applet, which reads CPU, Intel GPU, NPU, and memory usage. COSMIC's dock layout is not managed by this repo either.
+
+1. Under **Settings → Desktop → Dock → Configure dock applets**, choose **Add applet**, pick **Simple System Monitor**, and drag it where you want it.
+2. Click the applet and replace the template with:
+
+   ```text
+   CPU {cpu_usage} {cpu_temp} | GPU {gpu_usage} | NPU {npu_usage} | RAM {ram_usage}
+   ```
+
+   The applet's README lists the other variables. It only collects what the template uses, so leaving out `{pub_ipv4}` and `{pub_ipv6}` keeps it from contacting an outside service for your public IP.
 
 ## Verify
 
 - The panel and windows are charcoal with an orange accent.
 - `fc-match sans-serif` reports Mononoki Nerd Font Propo.
 - `Super+T` opens Ghostty.
-- The dock shows Minimon's usage readout.
+- The dock shows CPU, GPU, NPU, and RAM readings (a sensor it can't read shows `--`).
