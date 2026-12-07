@@ -11,3 +11,4 @@ Short primers on the technologies this repo relies on: what each one is, how thi
 | [Impermanence](impermanence.md) | Starting from an empty root on every boot |
 | [Wayland compositors and desktop shells](wayland-compositors-and-desktop-shells.md) | What COSMIC, Hyprland, and Noctalia each are |
 | [XDG desktop portals](xdg-portals.md) | How sandboxed apps get file pickers and screen sharing |
+| [keyd](keyd.md) | Key remapping below the compositor, for every session and the TTY |
