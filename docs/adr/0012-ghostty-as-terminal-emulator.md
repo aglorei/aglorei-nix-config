@@ -10,7 +10,7 @@ WezTerm was the terminal on both `armin` and macOS. Its config only set colors, 
 
 ## Decision
 
-Replace WezTerm with [Ghostty](https://ghostty.org), configured through home-manager's `programs.ghostty` in [`modules/home/dev/terminal.nix`](../../modules/home/dev/terminal.nix) so the config is shared with macOS. Hyprland's `$terminal` launches it. tmux stays the multiplexer.
+Replace WezTerm with [Ghostty](https://ghostty.org), configured through home-manager's `programs.ghostty` in [`modules/home/dev/terminal.nix`](../../modules/home/dev/terminal.nix) so the config is shared with macOS. Hyprland's `$terminal` launches it. tmux stays the multiplexer. COSMIC Terminal is excluded from the COSMIC session (`environment.cosmic.excludePackages`) so there is one terminal to theme and maintain.
 
 - On Linux the package comes from nixpkgs. nixpkgs' `ghostty` builds only on Linux, so on macOS `package = null` and the app is installed outside Nix, as WezTerm was.
 - The Noir theme is a vendored file linked to `~/.config/ghostty/themes/Noir`.
@@ -26,4 +26,5 @@ Replace WezTerm with [Ghostty](https://ghostty.org), configured through home-man
 
 - Terminal config is Nix rather than a copied Lua file; Ghostty validates it when home-manager writes it.
 - macOS needs Ghostty installed by hand (`brew install --cask ghostty`); see the [macOS guide](../guides/macos-setup.md).
+- COSMIC's built-in terminal shortcut targets `cosmic-term`, so `Super+T` is rebound to Ghostty by hand in COSMIC Settings ([guide](../guides/cosmic-noir-theme.md)).
 - tmux sets `terminal-features` for `xterm-ghostty` so 24-bit colors pass through.

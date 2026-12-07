@@ -1,7 +1,7 @@
 <!-- markdownlint-disable MD013 -->
 # Apply the Noir theme in COSMIC
 
-COSMIC's appearance is not managed by this repo ([ADR 0013](../adr/0013-noir-theme.md)); it is imported once in COSMIC Settings and stays in `~/.config/cosmic`, which survives reboots. Repeat this after a reinstall or a new user profile.
+COSMIC's appearance is not managed by this repo ([ADR 0013](../adr/0013-noir-theme.md)); it is imported once in COSMIC Settings and stays in `~/.config/cosmic`, which survives reboots. The same goes for the terminal shortcut below. Repeat this after a reinstall or a new user profile.
 
 Everything else (Ghostty, Neovim, Noctalia, GTK icons, Zen) is themed by the configuration itself after a rebuild.
 
@@ -21,7 +21,12 @@ The import sets the theme's own fonts (Maple). Set them back under **Settings �
 
 The rebuild already installs the Cosmic-Noir-Dark icon theme. Under **Settings → Desktop → Appearance → Icons**, choose **Cosmic-Noir-Dark**, then restart open apps.
 
+## 4. Point the terminal shortcut at Ghostty
+
+COSMIC Terminal is not installed ([ADR 0012](../adr/0012-ghostty-as-terminal-emulator.md)), so COSMIC's built-in terminal shortcut (`Super+T`) does nothing until it is replaced. In **Settings → Input Devices → Keyboard → Keyboard shortcuts → Custom shortcuts**, add a shortcut that runs `ghostty`, bound to `Super+T`, and accept replacing the existing binding.
+
 ## Verify
 
 - The panel and windows are charcoal with an orange accent.
 - `fc-match sans-serif` reports Mononoki Nerd Font Propo.
+- `Super+T` opens Ghostty.
