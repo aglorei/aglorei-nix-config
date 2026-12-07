@@ -17,7 +17,7 @@ User-level configuration, exported from the flake as `outputs.homeModules.<name>
 | File | Contents |
 |---|---|
 | [`packages.nix`](dev/packages.nix) | CLI tools, fonts, btop/fastfetch configs |
-| [`shell.nix`](dev/shell.nix) | zsh, aliases, oh-my-zsh, starship prompt |
+| [`shell.nix`](dev/shell.nix) | zsh (with Noir highlighting and `LS_COLORS`), aliases, oh-my-zsh, starship prompt |
 | [`git.nix`](dev/git.nix) | git identity and signing, gpg-agent, ssh |
 | [`editor.nix`](dev/editor.nix) | Neovim and the LazyVim config in [`assets/nvim/`](dev/assets/nvim) |
 | [`terminal.nix`](dev/terminal.nix) | tmux and Ghostty configs |
