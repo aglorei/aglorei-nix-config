@@ -6,7 +6,7 @@ Step-by-step runbooks. Each assumes you're in the repo root unless it says other
 | Guide | When to use it |
 |---|---|
 | [Install](install.md) | Installing NixOS on `armin` from scratch (or reinstalling) |
-| [Rebuild and rollback](rebuild-and-rollback.md) | Applying changes, updating inputs, undoing a bad change |
+| [Rebuild and rollback](rebuild-and-rollback.md) | Applying changes, updating inputs, undoing a bad change, freeing disk space |
 | [Persisting new state](persisting-new-state.md) | Something forgets its settings after a reboot |
 | [Firmware updates](firmware-updates.md) | Updating BIOS and device firmware |
 | [macOS setup](macos-setup.md) | Moving a Mac from `aglorei-dotfiles` to this repo |
