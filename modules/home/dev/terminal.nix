@@ -16,8 +16,10 @@
       font-family = "Mononoki Nerd Font Mono";
       background-opacity = 0.95;
       background-blur = 20;
-      # No title bar on macOS; Hyprland draws none on Linux
+      # No title bar anywhere: hidden on macOS, GTK header bar off on COSMIC
+      # (window borders, shadow, and resize edges stay), none drawn by Hyprland
       macos-titlebar-style = "hidden";
+      gtk-titlebar = false;
     };
   };
 
