@@ -1,16 +1,10 @@
-{
-  inputs,
-  pkgs,
-  ...
-}: {
+{inputs, ...}: {
   imports = [
     ./apps.nix
     ./hyprland.nix
     ./noctalia.nix
     inputs.zen-browser.homeModules.beta
   ];
-
-  home.packages = [pkgs.wezterm];
 
   # COSMIC's font setting only reaches libcosmic apps; fontconfig's generic
   # families are what Zen, GTK apps, and Noctalia resolve
