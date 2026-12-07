@@ -27,6 +27,7 @@ All mounts use `compress=zstd` (transparent compression, which usually saves spa
 The top level of the filesystem (subvolume ID 5) is not mounted normally. The impermanence service mounts it briefly in the initrd to swap `@root`, and it also holds `old_roots/`. To look at it yourself:
 
 ```sh
+sudo mkdir --parents /mnt   # / starts empty each boot, so /mnt does not exist
 sudo mount --options subvol=/ /dev/mapper/cryptroot /mnt
 sudo btrfs subvolume list /mnt
 sudo umount /mnt

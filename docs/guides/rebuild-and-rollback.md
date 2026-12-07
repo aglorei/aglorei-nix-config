@@ -53,6 +53,7 @@ A rollback changes what is running, not the repo. Fix or revert the commit after
 The [root wipe](../concepts/impermanence.md) keeps each previous root for 30 days:
 
 ```sh
+sudo mkdir --parents /mnt   # / starts empty each boot, so /mnt does not exist
 sudo mount --options subvol=/ /dev/mapper/cryptroot /mnt
 ls /mnt/old_roots/
 sudo cp --archive /mnt/old_roots/<timestamp>/path/to/file /somewhere/
