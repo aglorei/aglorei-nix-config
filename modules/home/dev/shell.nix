@@ -109,16 +109,6 @@ in {
     };
   };
 
-  # Noir syntax theme, vendored from cosmic-noir-theme
-  programs.bat = {
-    enable = true;
-    themes.noir = {
-      src = ./assets/bat;
-      file = "Noir.tmTheme";
-    };
-    config.theme = "noir";
-  };
-
   programs.zsh = {
     enable = true;
     shellAliases = {
