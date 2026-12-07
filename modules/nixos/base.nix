@@ -35,6 +35,9 @@
   networking.networkmanager.enable = true;
 
   i18n.defaultLocale = "en_US.UTF-8";
+  # en_US is always 12-hour; en_DK is the usual way to get 24-hour time and
+  # ISO 8601 dates while keeping English names. See docs/adr/0011-24-hour-time-with-en-dk-locale.md
+  i18n.extraLocaleSettings.LC_TIME = "en_DK.UTF-8";
   # Laptop travels; follow location instead of hardcoding a zone
   services.automatic-timezoned.enable = true;
 
@@ -47,6 +50,16 @@
     extraGroups = ["wheel" "networkmanager" "wireshark"];
     shell = pkgs.zsh;
     hashedPasswordFile = "/persist/secrets/aglorei.passwd";
+  };
+
+  # Caps Lock is Escape everywhere (both sessions, greeter, TTYs), remapped
+  # below the compositor. See docs/adr/0010-remap-caps-lock-with-keyd.md
+  services.keyd = {
+    enable = true;
+    keyboards.default = {
+      ids = ["*"];
+      settings.main.capslock = "esc";
+    };
   };
 
   programs.zsh.enable = true;
