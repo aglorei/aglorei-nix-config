@@ -4,6 +4,7 @@
   ...
 }: {
   imports = [
+    ./apps.nix
     ./hyprland.nix
     ./noctalia.nix
     inputs.zen-browser.homeModules.beta

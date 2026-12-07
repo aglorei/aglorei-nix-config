@@ -8,4 +8,8 @@
 
   # D-Bus prompter used by pinentry-gnome3 (gpg); it links against gcr 3
   services.dbus.packages = [pkgs.gcr_3];
+
+  # Run Electron apps (Discord, Slack, Signal) as native Wayland clients;
+  # under XWayland they are blurry with fractional scaling
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
 }
