@@ -11,6 +11,7 @@
       # Client
       pkgs.awscli2
       pkgs.azure-cli
+      pkgs.claude-code
       pkgs.gh
       pkgs.github-copilot-cli
       pkgs.google-cloud-sdk

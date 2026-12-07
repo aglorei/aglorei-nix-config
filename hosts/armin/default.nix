@@ -14,6 +14,7 @@
     outputs.nixosModules.impermanence
     outputs.nixosModules.laptop
     outputs.nixosModules.desktop
+    outputs.nixosModules.gaming
 
     ./disko.nix
     ./hardware-configuration.nix

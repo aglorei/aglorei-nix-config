@@ -4,6 +4,7 @@
   ...
 }: {
   imports = [
+    ./apps.nix
     ./hyprland.nix
     ./noctalia.nix
     inputs.zen-browser.homeModules.beta
@@ -16,12 +17,17 @@
     enable = true;
     # Writes ~/.config/mimeapps.list, which must not already exist unmanaged
     setAsDefaultBrowser = true;
-    policies.Preferences = {
-      # Format dates and times on web pages with LC_TIME (24-hour) rather than
-      # the browser's en-US default
-      "intl.regional_prefs.use_os_locales" = {
-        Value = true;
-        Status = "locked";
+    policies = {
+      # Install and enable Widevine without a prompt; Apple Music's web player
+      # (see ./apps.nix) and other streaming sites need it
+      EncryptedMediaExtensions.Enabled = true;
+      Preferences = {
+        # Format dates and times on web pages with LC_TIME (24-hour) rather
+        # than the browser's en-US default
+        "intl.regional_prefs.use_os_locales" = {
+          Value = true;
+          Status = "locked";
+        };
       };
     };
   };
