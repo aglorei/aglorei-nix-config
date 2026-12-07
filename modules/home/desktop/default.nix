@@ -12,6 +12,13 @@
 
   home.packages = [pkgs.wezterm];
 
+  # COSMIC's font setting only reaches libcosmic apps; fontconfig's generic
+  # families are what Zen, GTK apps, and Noctalia resolve
+  fonts.fontconfig.defaultFonts = {
+    monospace = ["Mononoki Nerd Font Mono"];
+    sansSerif = ["Mononoki Nerd Font Propo"];
+  };
+
   # Launched as zen-beta; see docs/adr/0009-zen-browser-from-community-flake.md
   programs.zen-browser = {
     enable = true;
