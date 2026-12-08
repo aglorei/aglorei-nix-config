@@ -43,4 +43,15 @@
       };
     };
   };
+
+  # Quick Web Apps (modules/nixos/desktop/cosmic.nix) recognises Zen only by
+  # an app ID containing "zen_browser" (the Flatpak's); the flake installs
+  # zen-beta.desktop, and with no browser found the app panics at startup.
+  # Hidden, so the launcher still shows a single Zen.
+  xdg.desktopEntries.zen_browser = {
+    name = "Zen Browser";
+    exec = "zen-beta %U";
+    icon = "zen-browser";
+    noDisplay = true;
+  };
 }
