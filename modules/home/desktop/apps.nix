@@ -4,6 +4,8 @@
 #   - Apple Music: https://music.apple.com (needs DRM, enabled in
 #     ./default.nix). Cider 2 (`pkgs.cider-2`) is the fallback if the web
 #     player falls short; it is paid, closed source, and third-party.
+# In COSMIC, Quick Web Apps (installed by modules/nixos/desktop/cosmic.nix)
+# can give either one its own window and launcher entry.
 {
   lib,
   pkgs,
