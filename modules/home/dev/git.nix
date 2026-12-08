@@ -32,6 +32,10 @@
     };
   };
 
+  # The module also registers `gh auth git-credential` as git's credential
+  # helper for github.com, so HTTPS remotes use gh's login
+  programs.gh.enable = true;
+
   xdg.configFile."git/ignore".source = ./assets/git/ignore;
 
   programs.ssh = {

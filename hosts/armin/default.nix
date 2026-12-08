@@ -5,16 +5,16 @@
 }: {
   imports = [
     inputs.disko.nixosModules.disko
-    inputs.impermanence.nixosModules.impermanence
     inputs.home-manager.nixosModules.home-manager
+    inputs.impermanence.nixosModules.impermanence
     # Framework's documented module for the Laptop 13 Pro (Intel Core Ultra Series 3)
     inputs.nixos-hardware.nixosModules.framework-intel-core-ultra-series3
 
     outputs.nixosModules.base
-    outputs.nixosModules.impermanence
-    outputs.nixosModules.laptop
     outputs.nixosModules.desktop
     outputs.nixosModules.gaming
+    outputs.nixosModules.impermanence
+    outputs.nixosModules.laptop
 
     ./disko.nix
     ./hardware-configuration.nix

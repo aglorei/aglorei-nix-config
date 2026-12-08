@@ -193,8 +193,15 @@ in {
     '';
     oh-my-zsh = {
       enable = true;
-      plugins = ["git" "fzf"];
+      plugins = ["git"];
     };
+  };
+
+  # Key bindings (Ctrl-R history, Ctrl-T files, Alt-C cd) and `**` completion;
+  # replaces oh-my-zsh's fzf plugin, which loaded the same bindings
+  programs.fzf = {
+    enable = true;
+    enableZshIntegration = true;
   };
 
   # Frecency directory jumping: `z <query>`, or `zi` to pick with fzf

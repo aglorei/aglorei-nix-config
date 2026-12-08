@@ -11,6 +11,7 @@
 - Destructure only the module arguments that are used (`{pkgs, ...}:`, not `{config, lib, pkgs, ...}:` when only `pkgs` is used).
 - Prefer `${}` interpolation over string concatenation.
 - Keep `let ... in` bindings close to where they are used.
+- Sort `imports` alphabetically within each group (flake inputs, `outputs` modules, local files), and package lists alphabetically within each commented group.
 - Comments explain **why**, not what. Link a doc or upstream issue when the reason is long.
 - Platform checks use `pkgs.stdenv.hostPlatform.isLinux` / `isDarwin` (the bare `stdenv.isLinux` form is deprecated).
 - Anything under `modules/home/dev/` must evaluate on macOS. Linux-only settings belong in `modules/home/desktop/` or behind a platform check.
@@ -22,6 +23,7 @@ See the table in the [root README](../README.md#documentation) for where each ki
 - First line of every markdown file: `<!-- markdownlint-disable MD013 -->`.
 - No em dashes; use commas, semicolons, colons, or parentheses.
 - Shell commands use long-form options (`--recursive`, not `-r`) where the tool offers them.
+- Tables that list files or directories in this repo are sorted alphabetically by path. Tables with a meaningful order (numbered ADRs, layers, steps) keep it.
 - Concept docs stay around one screen: define the term, show how this repo uses it, link out for depth. Don't restate the Arch wiki or the NixOS manual.
 - ADRs are not edited after acceptance except to change their status; a changed decision gets a new ADR that supersedes the old one.
 

@@ -10,8 +10,9 @@
     pkgs.cosmic-ext-applet-sysinfo
     # Current conditions in the panel; Forecast has the detailed view
     pkgs.cosmic-ext-applet-weather
-    pkgs.forecast
     pkgs.cosmic-ext-calculator
+    # Detailed forecast for the weather applet
+    pkgs.forecast
     # Standalone windows for web-only services (see modules/home/desktop/apps.nix)
     pkgs.quick-webapps
   ];
