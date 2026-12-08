@@ -5,7 +5,6 @@
 }: {
   home.packages = [
     pkgs.tmux
-    # Ghostty's font-family
     pkgs.nerd-fonts.mononoki
   ];
 
