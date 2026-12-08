@@ -29,10 +29,10 @@ nix flake update
 | Path | Purpose |
 |---|---|
 | [`flake.nix`](flake.nix) | Entry point: inputs (pinned in `flake.lock`) and the host outputs |
-| [`hosts/armin/`](hosts/armin/README.md) | Everything specific to the Framework: disk layout, persisted state, hardware |
-| [`modules/nixos/`](modules/nixos/README.md) | Reusable NixOS (system-level) modules |
-| [`modules/home/`](modules/home/README.md) | Reusable home-manager (user-level) modules, split into portable `dev/` and Linux-only `desktop/` |
 | [`home/aglorei/`](home/aglorei) | Per-host home entry points that pick which `modules/home` to import |
+| [`hosts/armin/`](hosts/armin/README.md) | Everything specific to the Framework: disk layout, persisted state, hardware |
+| [`modules/home/`](modules/home/README.md) | Reusable home-manager (user-level) modules, split into portable `dev/` and Linux-only `desktop/` |
+| [`modules/nixos/`](modules/nixos/README.md) | Reusable NixOS (system-level) modules |
 | [`overlays/`](overlays/default.nix) | Exposes `pkgs.unstable.<name>` for packages newer than the stable channel |
 
 ## Documentation

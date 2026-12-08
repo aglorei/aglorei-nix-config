@@ -23,6 +23,7 @@ See the table in the [root README](../README.md#documentation) for where each ki
 - First line of every markdown file: `<!-- markdownlint-disable MD013 -->`.
 - No em dashes; use commas, semicolons, colons, or parentheses.
 - Shell commands use long-form options (`--recursive`, not `-r`) where the tool offers them.
+- Tables that list files or directories in this repo are sorted alphabetically by path. Tables with a meaningful order (numbered ADRs, layers, steps) keep it.
 - Concept docs stay around one screen: define the term, show how this repo uses it, link out for depth. Don't restate the Arch wiki or the NixOS manual.
 - ADRs are not edited after acceptance except to change their status; a changed decision gets a new ADR that supersedes the old one.
 
