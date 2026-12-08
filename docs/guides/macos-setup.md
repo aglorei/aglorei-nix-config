@@ -12,11 +12,13 @@ macOS hosts get only the portable dev profile ([ADR 0003](../adr/0003-portable-d
    nix store diff-closures ~/.local/state/nix/profiles/home-manager ./result
    ```
 
-2. Activate it:
+2. Activate it. `-b backup` renames files that home-manager now manages (such as `~/.config/gh/config.yml` and `~/.config/ghostty/config`) to `*.backup` instead of failing; home-manager has no long form of this option.
 
    ```sh
-   nix run home-manager/release-26.11 -- switch --flake .#aglorei@macbookpro
+   nix run home-manager/release-26.11 -- switch -b backup --flake .#aglorei@macbookpro
    ```
+
+   Compare any `*.backup` files with their replacements, then delete them.
 
 3. Check the essentials: a new shell shows the starship prompt, `nvim` starts LazyVim, `git log --show-signature` shows a valid signature on a new commit, and `tmux` loads its config.
 
