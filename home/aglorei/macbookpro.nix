@@ -1,5 +1,8 @@
 {outputs, ...}: {
-  imports = [outputs.homeModules.dev];
+  imports = [
+    outputs.homeModules.dev
+    ./global.nix
+  ];
 
   home.username = "aglorei";
   home.homeDirectory = "/Users/aglorei";

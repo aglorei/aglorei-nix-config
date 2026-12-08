@@ -31,3 +31,5 @@ To go back, run the same `switch` command from the `aglorei-dotfiles` checkout; 
 ## Adding another Mac
 
 Add an entry to `homeConfigurations` in [`flake.nix`](../../flake.nix) pointing at a new `home/<user>/<host>.nix` that imports `outputs.homeModules.dev` and sets `home.username`, `home.homeDirectory`, and `home.stateVersion`.
+
+For a Mac that isn't mine (a different username, or an employer's machine), don't add an entry; use the [portable setup](portable-setup.md) instead.

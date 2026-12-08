@@ -10,4 +10,5 @@ Step-by-step runbooks. Each assumes you're in the repo root unless it says other
 | [Persisting new state](persisting-new-state.md) | Something forgets its settings after a reboot |
 | [Firmware updates](firmware-updates.md) | Updating BIOS and device firmware |
 | [macOS setup](macos-setup.md) | Moving a Mac from `aglorei-dotfiles` to this repo |
+| [Portable setup](portable-setup.md) | Applying the dev profile to a machine that isn't mine (any user, macOS or Linux) |
 | [COSMIC Noir theme](cosmic-noir-theme.md) | Applying the Noir theme and dock setup in COSMIC after an install |

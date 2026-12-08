@@ -18,7 +18,7 @@ User-level configuration, exported from the flake as `outputs.homeModules.<name>
 |---|---|
 | [`assets/`](dev/assets) | Plain config files deployed as-is (Lua, TOML, themes) |
 | [`editor.nix`](dev/editor.nix) | Neovim and the LazyVim config in [`assets/nvim/`](dev/assets/nvim) |
-| [`git.nix`](dev/git.nix) | git identity and signing, gpg-agent, ssh, gh CLI (also git's credential helper for GitHub) |
+| [`git.nix`](dev/git.nix) | git defaults (identity and signing are per person, see [`home/`](../../home)), gpg-agent, ssh, gh CLI (also git's credential helper for GitHub) |
 | [`monitor.nix`](dev/monitor.nix) | btop and fastfetch with their Noir configs |
 | [`packages.nix`](dev/packages.nix) | CLI tools that are installed without configuration |
 | [`shell.nix`](dev/shell.nix) | zsh (with Noir highlighting and `LS_COLORS`), aliases, oh-my-zsh, starship prompt, fzf, zoxide |

@@ -17,14 +17,10 @@
 
   programs.git = {
     enable = true;
+    # Identity and signing are per person: home/aglorei/global.nix for my
+    # machines, ~/.config/git/config.local elsewhere (home/portable.nix)
     settings = {
-      user = {
-        name = "aglorei";
-        email = "10876966+aglorei@users.noreply.github.com";
-        signingKey = "E9D93DFD65E441AC3F30E71F7C210B28ED8839A2";
-      };
       init.defaultBranch = "main";
-      commit.gpgSign = true;
       core = {
         editor = "nvim";
         excludesFile = "${config.xdg.configHome}/git/ignore";
