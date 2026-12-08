@@ -40,3 +40,9 @@ jobs:
       - run: >-
           nix eval --raw
           '.#homeConfigurations."aglorei@macbookpro".activationPackage.drvPath'
+
+      # Pure evaluation, so it runs with the placeholder user from
+      # home/portable.nix
+      - run: >-
+          nix eval --raw
+          '.#homeConfigurations.portable.activationPackage.drvPath'

@@ -43,6 +43,19 @@
     ...
   } @ inputs: let
     inherit (self) outputs;
+
+    # Standalone home-manager (no NixOS underneath), used on macOS and on
+    # machines that aren't mine
+    mkHome = system: modules:
+      home-manager.lib.homeManagerConfiguration {
+        pkgs = import nixpkgs {
+          inherit system;
+          config.allowUnfree = true;
+          overlays = [outputs.overlays.unstable-packages];
+        };
+        extraSpecialArgs = {inherit inputs outputs;};
+        inherit modules;
+      };
   in {
     overlays = import ./overlays {inherit inputs;};
     nixosModules = import ./modules/nixos;
@@ -55,17 +68,19 @@
       };
     };
 
-    # macOS hosts use standalone home-manager (no NixOS underneath).
     homeConfigurations = {
-      "aglorei@macbookpro" = home-manager.lib.homeManagerConfiguration {
-        pkgs = import nixpkgs {
-          system = "aarch64-darwin";
-          config.allowUnfree = true;
-          overlays = [outputs.overlays.unstable-packages];
-        };
-        extraSpecialArgs = {inherit inputs outputs;};
-        modules = [./home/aglorei/macbookpro.nix];
-      };
+      "aglorei@macbookpro" = mkHome "aarch64-darwin" [./home/aglorei/macbookpro.nix];
+
+      # Any user on any platform; needs --impure, which also exposes
+      # currentSystem. CI evaluates it pure, as aarch64-darwin.
+      portable =
+        mkHome
+        (
+          if builtins ? currentSystem
+          then builtins.currentSystem
+          else "aarch64-darwin"
+        )
+        [./home/portable.nix];
     };
   };
 }

@@ -7,6 +7,7 @@ Declarative configuration for my machines, built with [Nix flakes](https://nixos
 |---|---|---|
 | `armin` | Framework Laptop 13 Pro, NixOS 26.11 | Full system: encrypted btrfs, root impermanence, COSMIC and Hyprland + Noctalia sessions, dev profile |
 | `aglorei@macbookpro` | macOS, standalone home-manager | Dev profile only (shell, editor, terminal tools) |
+| `portable` | Any macOS or Linux machine and user, standalone home-manager with `--impure` | Dev profile only; git identity comes from the machine's `~/.config/git/config.local` ([guide](docs/guides/portable-setup.md)) |
 
 ## Quick reference
 
@@ -20,6 +21,9 @@ sudo nixos-rebuild switch --flake .#armin
 # Apply on a Mac
 nix run home-manager/release-26.11 -- switch --flake .#aglorei@macbookpro
 
+# Apply on any other machine
+nix run home-manager/release-26.11 -- switch --impure --flake .#portable
+
 # Update all inputs (nixpkgs, home-manager, ...)
 nix flake update
 ```
@@ -29,7 +33,8 @@ nix flake update
 | Path | Purpose |
 |---|---|
 | [`flake.nix`](flake.nix) | Entry point: inputs (pinned in `flake.lock`) and the host outputs |
-| [`home/aglorei/`](home/aglorei) | Per-host home entry points that pick which `modules/home` to import |
+| [`home/aglorei/`](home/aglorei) | Home entry points for my own machines (one file per host) and their shared settings (`global.nix`) |
+| [`home/portable.nix`](home/portable.nix) | Home entry point for any other machine; the user comes from the environment |
 | [`hosts/armin/`](hosts/armin/README.md) | Everything specific to the Framework: disk layout, persisted state, hardware |
 | [`modules/home/`](modules/home/README.md) | Reusable home-manager (user-level) modules, split into portable `dev/` and Linux-only `desktop/` |
 | [`modules/nixos/`](modules/nixos/README.md) | Reusable NixOS (system-level) modules |
