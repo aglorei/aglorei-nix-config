@@ -1,7 +1,7 @@
 <!-- markdownlint-disable MD013 -->
 # Apply the Noir theme in COSMIC
 
-COSMIC's appearance is not managed by this repo ([ADR 0013](../adr/0013-noir-theme.md)); it is imported once in COSMIC Settings and stays in `~/.config/cosmic`, which survives reboots. The same goes for the terminal shortcut and dock applets below. Repeat this after a reinstall or a new user profile.
+COSMIC's appearance is not managed by this repo ([ADR 0013](../adr/0013-noir-theme.md)); it is imported once in COSMIC Settings and stays in `~/.config/cosmic`, which survives reboots. The same goes for the terminal shortcut and the dock and panel applets below. Repeat this after a reinstall or a new user profile.
 
 Everything else (Ghostty, Neovim, Noctalia, GTK icons, Zen) is themed by the configuration itself after a rebuild.
 
@@ -38,9 +38,17 @@ The rebuild installs the [sysinfo](https://github.com/cosmic-utils/cosmic-ext-ap
 
    The applet's README lists the other variables. It only collects what the template uses, so leaving out `{pub_ipv4}` and `{pub_ipv6}` keeps it from contacting an outside service for your public IP.
 
+## 6. Add the weather applet to the panel
+
+The rebuild also installs the [weather](https://github.com/cosmic-utils/cosmic-ext-applet-weather) applet and the [Forecast](https://github.com/cosmic-utils/forecast) app.
+
+1. Under **Settings → Desktop → Panel → Configure panel applets**, choose **Add applet**, pick **Weather**, and drag it where you want it.
+2. Click the applet and set your location.
+
 ## Verify
 
 - The panel and windows are charcoal with an orange accent.
 - `fc-match sans-serif` reports Mononoki Nerd Font Propo.
 - `Super+T` opens Ghostty.
 - The dock shows CPU, GPU, NPU, and RAM readings (a sensor it can't read shows `--`).
+- The panel shows the current temperature.

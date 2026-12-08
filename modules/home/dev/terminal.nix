@@ -14,7 +14,7 @@
     settings = {
       theme = "Noir";
       font-family = "Mononoki Nerd Font Mono";
-      font-size = 12;
+      font-size = 11;
       background-opacity = 0.95;
       background-blur = 20;
       # No title bar anywhere: hidden on macOS, GTK header bar off on COSMIC
