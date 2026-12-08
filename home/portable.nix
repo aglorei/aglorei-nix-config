@@ -1,6 +1,5 @@
-# The dev profile for any machine that isn't one of mine by name: whoever runs
-# `home-manager switch --impure --flake .#portable` gets it for their own
-# account. Rationale: docs/adr/0015-portable-home-configuration.md
+# The user comes from the environment (hence --impure) so machines that aren't
+# mine never put a username in this public repo; docs/adr/0015-portable-home-configuration.md
 {
   config,
   outputs,

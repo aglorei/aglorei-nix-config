@@ -1,7 +1,7 @@
 {outputs, ...}: {
   imports = [
-    outputs.homeModules.dev
     outputs.homeModules.desktop
+    outputs.homeModules.dev
     ./global.nix
   ];
 

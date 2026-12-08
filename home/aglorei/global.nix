@@ -1,4 +1,3 @@
-# Shared by every machine where I am the user; not part of the portable profile
 {
   programs.git.settings = {
     user = {

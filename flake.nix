@@ -43,19 +43,6 @@
     ...
   } @ inputs: let
     inherit (self) outputs;
-
-    # Standalone home-manager (no NixOS underneath), used on macOS and on
-    # machines that aren't mine
-    mkHome = system: modules:
-      home-manager.lib.homeManagerConfiguration {
-        pkgs = import nixpkgs {
-          inherit system;
-          config.allowUnfree = true;
-          overlays = [outputs.overlays.unstable-packages];
-        };
-        extraSpecialArgs = {inherit inputs outputs;};
-        inherit modules;
-      };
   in {
     overlays = import ./overlays {inherit inputs;};
     nixosModules = import ./modules/nixos;
@@ -68,7 +55,19 @@
       };
     };
 
-    homeConfigurations = {
+    # Standalone home-manager: macOS has no NixOS underneath to host it
+    homeConfigurations = let
+      mkHome = system: modules:
+        home-manager.lib.homeManagerConfiguration {
+          pkgs = import nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
+            overlays = [outputs.overlays.unstable-packages];
+          };
+          extraSpecialArgs = {inherit inputs outputs;};
+          inherit modules;
+        };
+    in {
       "aglorei@macbookpro" = mkHome "aarch64-darwin" [./home/aglorei/macbookpro.nix];
 
       # Any user on any platform; needs --impure, which also exposes
