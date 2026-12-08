@@ -10,7 +10,7 @@ User-level configuration, exported from the flake as `outputs.homeModules.<name>
 | [`desktop/`](desktop/default.nix) | Linux only | Hyprland user settings, Noctalia shell, Noir GTK icons, GUI apps (Ghostty, Zen, chat clients, LibreOffice, mpv) and default apps |
 | [`dev/`](dev/default.nix) | Linux **and** macOS | Shell (zsh, oh-my-zsh, starship, zoxide), git/gpg/ssh, Neovim (LazyVim), tmux, CLI/TUI tools (including Claude Code) and their configs |
 
-`dev/` is the long-lived asset: it is what makes the work MacBook and `armin` feel the same in a terminal. Anything that only makes sense on Linux goes in `desktop/` or behind `pkgs.stdenv.hostPlatform.isLinux`. CI evaluates the macOS profile to catch leaks. Rationale: [ADR 0003](../../docs/adr/0003-portable-dev-profile.md).
+`dev/` is the long-lived asset: it is what makes every machine, mine or not, feel the same in a terminal. Anything that only makes sense on Linux goes in `desktop/` or behind `pkgs.stdenv.hostPlatform.isLinux`. CI evaluates the macOS profile to catch leaks. Rationale: [ADR 0003](../../docs/adr/0003-portable-dev-profile.md).
 
 ## Layout of `dev/`
 
@@ -28,4 +28,5 @@ User-level configuration, exported from the flake as `outputs.homeModules.<name>
 ## How it is applied
 
 - **On `armin`**: home-manager runs as a NixOS module, so `nixos-rebuild switch` updates system and home together, and a rollback covers both.
-- **On macOS**: standalone home-manager (`home-manager switch --flake`). See [the macOS guide](../../docs/guides/macos-setup.md).
+- **On my Mac**: standalone home-manager (`home-manager switch --flake`). See [the macOS guide](../../docs/guides/macos-setup.md).
+- **On any other machine**: standalone home-manager with `--impure`, through the `portable` configuration. See [the portable setup guide](../../docs/guides/portable-setup.md).
