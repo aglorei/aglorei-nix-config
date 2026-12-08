@@ -1,3 +1,4 @@
+# Tools that are only installed; a tool moves to its topic module once it gets configuration
 {
   lib,
   pkgs,
@@ -12,7 +13,6 @@
       pkgs.awscli2
       pkgs.azure-cli
       pkgs.claude-code
-      pkgs.gh
       pkgs.github-copilot-cli
       pkgs.google-cloud-sdk
 
@@ -20,12 +20,7 @@
       pkgs.kubectl
 
       # Diagnostic
-      pkgs.btop
-      pkgs.fastfetch
       pkgs.pstree
-
-      # Fonts
-      pkgs.nerd-fonts.mononoki
 
       # Network
       pkgs.arp-scan
@@ -51,25 +46,10 @@
 
       # Utility
       pkgs.fd
-      pkgs.fzf
       pkgs.jq
       pkgs.ripgrep
       pkgs.tree
     ]
     # On NixOS, wireshark comes from the system module (modules/nixos/base.nix)
     ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [pkgs.wireshark];
-
-  xdg.configFile = {
-    "btop" = {
-      source = ./assets/btop;
-      recursive = true;
-    };
-    "fastfetch" = {
-      source = ./assets/fastfetch;
-      recursive = true;
-    };
-  };
-
-  # Lets fonts installed through home.packages be discovered on Linux
-  fonts.fontconfig.enable = lib.mkDefault pkgs.stdenv.hostPlatform.isLinux;
 }

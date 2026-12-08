@@ -16,11 +16,12 @@ User-level configuration, exported from the flake as `outputs.homeModules.<name>
 
 | File | Contents |
 |---|---|
-| [`packages.nix`](dev/packages.nix) | CLI tools, fonts, btop/fastfetch configs |
-| [`shell.nix`](dev/shell.nix) | zsh (with Noir highlighting and `LS_COLORS`), aliases, oh-my-zsh, starship prompt |
-| [`git.nix`](dev/git.nix) | git identity and signing, gpg-agent, ssh |
+| [`packages.nix`](dev/packages.nix) | CLI tools that are installed without configuration |
+| [`shell.nix`](dev/shell.nix) | zsh (with Noir highlighting and `LS_COLORS`), aliases, oh-my-zsh, starship prompt, fzf, zoxide |
+| [`git.nix`](dev/git.nix) | git identity and signing, gpg-agent, ssh, gh CLI (also git's credential helper for GitHub) |
 | [`editor.nix`](dev/editor.nix) | Neovim and the LazyVim config in [`assets/nvim/`](dev/assets/nvim) |
-| [`terminal.nix`](dev/terminal.nix) | tmux and Ghostty configs |
+| [`terminal.nix`](dev/terminal.nix) | tmux, Ghostty, and the Mononoki Nerd Font |
+| [`monitor.nix`](dev/monitor.nix) | btop and fastfetch with their Noir configs |
 | [`theme/palette.nix`](dev/theme/palette.nix) | Noir colors for configs written in Nix |
 | [`assets/`](dev/assets) | Plain config files deployed as-is (Lua, TOML, themes) |
 

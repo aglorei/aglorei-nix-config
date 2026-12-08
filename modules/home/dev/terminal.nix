@@ -1,5 +1,16 @@
-{pkgs, ...}: {
-  home.packages = [pkgs.tmux];
+{
+  lib,
+  pkgs,
+  ...
+}: {
+  home.packages = [
+    pkgs.tmux
+    # Ghostty's font-family
+    pkgs.nerd-fonts.mononoki
+  ];
+
+  # Lets fonts installed through home.packages be discovered on Linux
+  fonts.fontconfig.enable = lib.mkDefault pkgs.stdenv.hostPlatform.isLinux;
 
   home.file.".tmux.conf".source = ./assets/tmux/tmux.conf;
 
