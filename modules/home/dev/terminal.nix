@@ -4,8 +4,8 @@
   ...
 }: {
   home.packages = [
-    pkgs.tmux
     pkgs.nerd-fonts.mononoki
+    pkgs.tmux
   ];
 
   # Lets fonts installed through home.packages be discovered on Linux

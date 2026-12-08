@@ -11,7 +11,7 @@
 - Destructure only the module arguments that are used (`{pkgs, ...}:`, not `{config, lib, pkgs, ...}:` when only `pkgs` is used).
 - Prefer `${}` interpolation over string concatenation.
 - Keep `let ... in` bindings close to where they are used.
-- Sort `imports` alphabetically within each group (flake inputs, `outputs` modules, local files).
+- Sort `imports` alphabetically within each group (flake inputs, `outputs` modules, local files), and package lists alphabetically within each commented group.
 - Comments explain **why**, not what. Link a doc or upstream issue when the reason is long.
 - Platform checks use `pkgs.stdenv.hostPlatform.isLinux` / `isDarwin` (the bare `stdenv.isLinux` form is deprecated).
 - Anything under `modules/home/dev/` must evaluate on macOS. Linux-only settings belong in `modules/home/desktop/` or behind a platform check.
