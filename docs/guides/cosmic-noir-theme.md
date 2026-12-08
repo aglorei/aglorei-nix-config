@@ -1,7 +1,7 @@
 <!-- markdownlint-disable MD013 -->
 # Apply the Noir theme in COSMIC
 
-COSMIC's appearance is not managed by this repo ([ADR 0013](../adr/0013-noir-theme.md)); it is imported once in COSMIC Settings and stays in `~/.config/cosmic`, which survives reboots. The same goes for the terminal shortcut below. Repeat this after a reinstall or a new user profile.
+COSMIC's appearance is not managed by this repo ([ADR 0013](../adr/0013-noir-theme.md)); it is imported once in COSMIC Settings and stays in `~/.config/cosmic`, which survives reboots. The same goes for the terminal shortcut and dock applets below. Repeat this after a reinstall or a new user profile.
 
 Everything else (Ghostty, Neovim, Noctalia, GTK icons, Zen) is themed by the configuration itself after a rebuild.
 
@@ -25,8 +25,22 @@ The rebuild already installs the Cosmic-Noir-Dark icon theme. Under **Settings �
 
 COSMIC Terminal is not installed ([ADR 0012](../adr/0012-ghostty-as-terminal-emulator.md)), so COSMIC's built-in terminal shortcut (`Super+T`) does nothing until it is replaced. In **Settings → Input Devices → Keyboard → Keyboard shortcuts → Custom shortcuts**, add a shortcut that runs `ghostty`, bound to `Super+T`, and accept replacing the existing binding.
 
+## 5. Add the resource monitor to the dock
+
+The rebuild installs the [sysinfo](https://github.com/cosmic-utils/cosmic-ext-applet-sysinfo) applet, which reads CPU, Intel GPU, NPU, and memory usage. COSMIC's dock layout is not managed by this repo either.
+
+1. Under **Settings → Desktop → Dock → Configure dock applets**, choose **Add applet**, pick **Simple System Monitor**, and drag it where you want it.
+2. Click the applet and replace the template with:
+
+   ```text
+   CPU {cpu_usage} {cpu_temp} | GPU {gpu_usage} | NPU {npu_usage} | RAM {ram_usage}
+   ```
+
+   The applet's README lists the other variables. It only collects what the template uses, so leaving out `{pub_ipv4}` and `{pub_ipv6}` keeps it from contacting an outside service for your public IP.
+
 ## Verify
 
 - The panel and windows are charcoal with an orange accent.
 - `fc-match sans-serif` reports Mononoki Nerd Font Propo.
 - `Super+T` opens Ghostty.
+- The dock shows CPU, GPU, NPU, and RAM readings (a sensor it can't read shows `--`).

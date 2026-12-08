@@ -1,5 +1,5 @@
 # Noir palette from atraxsrc/cosmic-noir-theme (MIT), as plain data for
-# modules that build theme files in Nix (starship, Noctalia). Static theme
+# modules that build theme files in Nix (starship, zsh, Noctalia). Static theme
 # files under ../assets carry the same hex values.
 #
 # `red` is a local addition: upstream has no red and gives errors the orange
@@ -15,6 +15,7 @@
   sage = "#88A57D"; # success
   khaki = "#AEAB94";
   greysage = "#959C95"; # directories
+  pale = "#A6ADA6"; # paths, docs
   muted = "#7D837D"; # secondary text
   dim = "#686C69"; # comments
   lines = "#525252"; # borders, inactive
