@@ -1,11 +1,11 @@
 {
   imports = [
+    ./editor.nix
+    ./git.nix
+    ./monitor.nix
     ./packages.nix
     ./shell.nix
-    ./git.nix
-    ./editor.nix
     ./terminal.nix
-    ./monitor.nix
   ];
 
   home.sessionPath = ["$HOME/.local/bin"];
