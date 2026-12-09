@@ -25,5 +25,5 @@ The Hyprland and portal packages still come from the NixOS module, with `package
 
 - The configuration reads like the examples on the Hyprland wiki, and loops and helpers are ordinary Lua.
 - Lua syntax errors only appear when Hyprland loads the file; `nix flake check` doesn't parse it. A bad file sends Hyprland into its emergency binds, with COSMIC still available at the greeter.
-- home-manager only generates `.luarc.json` (the language server's pointer to Hyprland's API stubs) when it owns the Hyprland package. With `package = null`, editors get Lua syntax but no completion for the `hl` API.
+- home-manager only generates `.luarc.json` (the language server's pointer to Hyprland's API stubs) when it owns the Hyprland package, and it writes it to `~/.config/hypr/`, not where the files are edited. Instead, [`modules/home/desktop/hyprland/.luarc.json`](../../modules/home/desktop/hyprland/.luarc.json) points the language server at the stubs of the system's Hyprland (`/run/current-system/sw/share/hypr/stubs`). Completion therefore matches the last `nixos-rebuild switch`, not an unapplied flake update, and only works on armin.
 - The Lua API is new and may change between Hyprland releases; check the release notes when updating nixpkgs.

@@ -26,6 +26,8 @@ Two complete sessions are installed side by side and picked at the cosmic-greete
 
 Hyprland keys mirror COSMIC's defaults, so the same habits work in both sessions: `Super+T` terminal, `Super+Q` close, `Super+H/J/K/L` (or arrows) focus, `Super+Shift+H/J/K/L` move window, `Super+1..9` switch workspace, `Super+Shift+1..9` move window to workspace, `Super+Shift+Escape` log out. The full list is in [`binds.lua`](../../modules/home/desktop/hyprland/binds.lua).
 
+Editing those Lua files on armin gets completion for Hyprland's `hl` API: the folder's `.luarc.json` points the Lua language server at the stubs shipped with the installed Hyprland.
+
 ## Further reading
 
 - [Hyprland wiki](https://wiki.hypr.land/).
