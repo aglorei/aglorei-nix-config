@@ -22,9 +22,9 @@ A **tiling** compositor arranges windows automatically into non-overlapping tile
 Two complete sessions are installed side by side and picked at the cosmic-greeter login screen ([ADR 0006](../adr/0006-cosmic-and-hyprland-noctalia-sessions.md)):
 
 - **COSMIC**: a full desktop environment from System76, written in Rust, with toggleable tiling. Configured mostly through its own Settings app. [`modules/nixos/desktop/cosmic.nix`](../../modules/nixos/desktop/cosmic.nix).
-- **Hyprland + Noctalia**: Hyprland is a tiling compositor configured entirely in [`modules/home/desktop/hyprland.nix`](../../modules/home/desktop/hyprland.nix). Noctalia is the desktop shell drawn on top of it ([`noctalia.nix`](../../modules/home/desktop/noctalia.nix)). Hyprland is launched through **UWSM**, which wraps the session in systemd so user services start and stop with it.
+- **Hyprland + Noctalia**: Hyprland is a tiling compositor configured in Lua files under [`modules/home/desktop/hyprland/`](../../modules/home/desktop/hyprland), loaded by [`hyprland.nix`](../../modules/home/desktop/hyprland.nix) ([ADR 0016](../adr/0016-hyprland-config-in-lua.md)). Noctalia is the desktop shell drawn on top of it ([`noctalia.nix`](../../modules/home/desktop/noctalia.nix)). Hyprland is launched through **UWSM**, which wraps the session in systemd so user services start and stop with it.
 
-Starter Hyprland keys: `Super+Return` terminal, `Super+Q` close, `Super+1..9` switch workspace, `Super+Shift+1..9` move window, `Super+H/J/K/L` focus, `Super+Shift+E` log out.
+Hyprland keys mirror COSMIC's defaults, so the same habits work in both sessions: `Super+T` terminal, `Super+Q` close, `Super+H/J/K/L` (or arrows) focus, `Super+Shift+H/J/K/L` move window, `Super+1..9` switch workspace, `Super+Shift+1..9` move window to workspace, `Super+Shift+Escape` log out. The full list is in [`binds.lua`](../../modules/home/desktop/hyprland/binds.lua).
 
 ## Further reading
 
