@@ -4,6 +4,7 @@
   ...
 }: {
   home.packages = [
+    pkgs.julia-mono
     pkgs.nerd-fonts.mononoki
     pkgs.tmux
   ];
@@ -23,7 +24,11 @@
       else null;
     settings = {
       theme = "Noir";
-      font-family = "Mononoki Nerd Font Mono";
+      # Mononoki lacks most symbols outside its Nerd Font icons (⏸ ⏵ ✳ ✔ ●);
+      # without an explicit fallback Ghostty picks Noto Emoji or Unifont, which
+      # render at the wrong size. JuliaMono covers them at a monospace width
+      # close to Mononoki's, so it is tried before any system fallback.
+      font-family = ["Mononoki Nerd Font Mono" "JuliaMono"];
       font-size = 11;
       background-opacity = 0.95;
       background-blur = 20;

@@ -22,7 +22,7 @@ User-level configuration, exported from the flake as `outputs.homeModules.<name>
 | [`monitor.nix`](dev/monitor.nix) | btop and fastfetch with their Noir configs |
 | [`packages.nix`](dev/packages.nix) | CLI tools that are installed without configuration |
 | [`shell.nix`](dev/shell.nix) | zsh (with Noir highlighting and `LS_COLORS`), aliases, oh-my-zsh, starship prompt, fzf, zoxide |
-| [`terminal.nix`](dev/terminal.nix) | tmux, Ghostty, and the Mononoki Nerd Font |
+| [`terminal.nix`](dev/terminal.nix) | tmux, Ghostty, the Mononoki Nerd Font, and JuliaMono as its symbol fallback |
 | [`theme/palette.nix`](dev/theme/palette.nix) | Noir colors for configs written in Nix |
 
 ## How it is applied
