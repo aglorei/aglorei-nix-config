@@ -3,6 +3,8 @@
 -- COSMIC where it has an equivalent action. Shell actions (launcher, lock,
 -- screenshots, OSDs) go through Noctalia's IPC, `noctalia msg`.
 
+local noir = require("palette")
+
 local mod = "SUPER"
 local terminal = "ghostty"
 
@@ -40,7 +42,9 @@ end
 for _, d in ipairs(directions) do
   for _, key in ipairs(d.keys) do
     bind(key, hl.dsp.focus({ direction = d.direction }))
-    bind("SHIFT + " .. key, hl.dsp.window.move({ direction = d.direction }))
+    -- Group-aware, as in COSMIC: moving onto a stack joins it, and moving
+    -- past the edge of a stack leaves it
+    bind("SHIFT + " .. key, hl.dsp.window.move({ direction = d.direction, group_aware = true }))
     bind("CTRL + " .. key, hl.dsp.focus({ workspace = d.workspace }))
     bind("SHIFT + CTRL + " .. key, hl.dsp.window.move({ workspace = d.workspace }))
     bind("ALT + " .. key, hl.dsp.focus({ monitor = d.monitor }))
@@ -86,7 +90,9 @@ bind("M", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 bind("F11", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 bind("G", hl.dsp.window.float({ action = "toggle" }))
 bind("O", hl.dsp.layout("togglesplit"))
--- Stacking: a Hyprland group; focus moves through its tabs first (settings.lua)
+-- Stacking: Super+S turns the focused window into a stack (a Hyprland group),
+-- or dissolves the stack it is in. Add windows by moving them onto it with
+-- Super+Shift and a direction. Focus moves through its tabs first (settings.lua).
 bind("S", hl.dsp.group.toggle())
 bind("mouse:272", hl.dsp.window.drag(), { mouse = true })
 bind("mouse:273", hl.dsp.window.resize(), { mouse = true })
@@ -119,12 +125,25 @@ resize_mode("shrink", -1)
 bind("R", hl.dsp.submap("resize"))
 bind("SHIFT + R", hl.dsp.submap("shrink"))
 
+-- While a resize mode is active, the focused window's border turns from the
+-- Noir accent (settings.lua) to sage, and Noctalia shows a popup on entry
+local modes = {
+  resize = { icon = "arrows-maximize", label = "Resize" },
+  shrink = { icon = "arrows-minimize", label = "Shrink" },
+}
+hl.on("keybinds.submap", function(name)
+  local m = modes[name]
+  hl.config({ general = { col = { active_border = m and noir.sage or noir.orange } } })
+  if m then
+    hl.exec_cmd("noctalia msg osd-show " .. m.icon .. " '" .. m.label .. " mode (Esc to exit)'")
+  end
+end)
+
 -- Launcher: tap Super, or Super+/. Noctalia has no app library, so Super+A
--- opens the launcher too; Super+W is the workspace overview.
+-- opens the launcher too.
 hl.bind("SUPER + SUPER_L", noctalia("panel-toggle launcher"), { release = true })
 bind("slash", noctalia("panel-toggle launcher"))
 bind("A", noctalia("panel-toggle launcher"))
-bind("W", noctalia("panel-toggle overview"))
 
 -- Applications and session
 bind("T", app(terminal))
@@ -152,4 +171,6 @@ hl.bind("XF86AudioPrev", noctalia("media previous"), { locked = true })
 --   Super+X (swap window mode) and Super+Y (toggle tiling for the workspace)
 --   have no Hyprland equivalent; Super+Shift+H/J/K/L already swaps with a
 --   neighbour, and Super+G floats a single window.
+--   Super+W (workspace overview): Noctalia has no overview panel. The
+--   hyprexpo plugin is the likely candidate; see issue #5.
 --   Super+Alt+Escape (terminate the compositor) is left out on purpose.

@@ -1,4 +1,6 @@
--- Monitors, input, and autostart for the Hyprland session.
+-- Monitors, input, colours, and autostart for the Hyprland session.
+
+local noir = require("palette")
 
 -- Desk layout: the external 4K monitor on the left, the laptop on its right,
 -- centred vertically. Positions are in logical (scaled) pixels, so they are
@@ -39,6 +41,20 @@ hl.monitor({
 })
 
 hl.config({
+  general = {
+    col = {
+      -- As in COSMIC with Noir: a 1px accent hint on the focused window, and
+      -- nothing drawn around the others
+      active_border = noir.orange,
+      inactive_border = "rgba(00000000)",
+    },
+  },
+  group = {
+    col = {
+      border_active = noir.orange,
+      border_inactive = "rgba(00000000)",
+    },
+  },
   input = {
     touchpad = {
       natural_scroll = true,
