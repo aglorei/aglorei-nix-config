@@ -42,11 +42,6 @@ hl.monitor({
 
 hl.config({
   general = {
-    -- COSMIC's gaps as set in its Settings, (0, 4): windows flush with the
-    -- screen edges and 4px apart. gaps_in pads each window, so 2px per side
-    -- adds up to 4px between neighbours.
-    gaps_out = 0,
-    gaps_in = 2,
     col = {
       -- As in COSMIC with Noir: a 1px accent hint on the focused window, and
       -- nothing drawn around the others
