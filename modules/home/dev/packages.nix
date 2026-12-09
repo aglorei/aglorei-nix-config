@@ -25,6 +25,7 @@
       # Network
       pkgs.arp-scan
       pkgs.inetutils
+      pkgs.magic-wormhole
       pkgs.nmap
 
       # NodeJS
