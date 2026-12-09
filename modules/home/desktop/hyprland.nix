@@ -1,5 +1,5 @@
-# User half of the Hyprland session. Deliberately minimal: enough to log in,
-# open a terminal, and manage windows the way COSMIC does. Grows in Phase 5.
+# User half of the Hyprland session: monitors, input, and keybinds that mirror
+# COSMIC's, with shell actions handed to Noctalia (./noctalia.nix).
 # The configuration itself is plain Lua in ./hyprland/; see
 # docs/adr/0016-hyprland-config-in-lua.md.
 {

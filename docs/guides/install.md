@@ -110,7 +110,7 @@ The offset changes only if the swapfile is recreated.
 - **Graphics:** `nix shell nixpkgs#libva-utils --command vainfo` reports the iHD driver.
 - **Firmware and fingerprint:** `fwupdmgr get-devices`; `fprintd-enroll`.
 - **Power:** `powerprofilesctl list`; lid close/open suspends and resumes.
-- **Sessions:** log out and try Hyprland from the greeter; `Super+Return` opens Ghostty. To theme COSMIC, follow [the COSMIC Noir theme guide](cosmic-noir-theme.md).
+- **Sessions:** log out and try Hyprland from the greeter; `Super+T` opens Ghostty. To theme COSMIC, follow [the COSMIC Noir theme guide](cosmic-noir-theme.md).
 - **Rollback:** reboot and confirm older generations appear in the boot menu.
 
 Anything that forgets itself across reboots: see [persisting new state](persisting-new-state.md).
