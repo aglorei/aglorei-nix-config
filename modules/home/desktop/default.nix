@@ -8,9 +8,10 @@
   ];
 
   # COSMIC's font setting only reaches libcosmic apps; fontconfig's generic
-  # families are what Zen, GTK apps, and Noctalia resolve
+  # families are what Zen, GTK apps, and Noctalia resolve. JuliaMono (installed
+  # in ../dev/terminal.nix) fills symbols Mononoki lacks, as it does in Ghostty.
   fonts.fontconfig.defaultFonts = {
-    monospace = ["Mononoki Nerd Font Mono"];
+    monospace = ["Mononoki Nerd Font Mono" "JuliaMono"];
     sansSerif = ["Mononoki Nerd Font Propo"];
   };
 
