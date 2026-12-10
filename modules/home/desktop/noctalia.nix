@@ -82,8 +82,11 @@ in {
       bar.default = {
         position = "top";
         thickness = 28;
-        margin_edge = 6;
-        margin_ends = 8;
+        # 10px from the screen edges, matching Hyprland's gaps_out
+        # (hyprland/settings.lua) so the gap above the bar equals the gap
+        # below it, and its ends line up with the windows
+        margin_edge = 10;
+        margin_ends = 10;
         radius = 12;
         concave_edge_corners = false;
         shadow = false;

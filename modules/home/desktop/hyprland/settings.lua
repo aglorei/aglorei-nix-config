@@ -42,6 +42,10 @@ hl.monitor({
 
 hl.config({
   general = {
+    -- 10px everywhere: windows to the screen edges and to the bar (whose own
+    -- margin in noctalia.nix is also 10px), and between windows (5px each)
+    gaps_out = 10,
+    gaps_in = 5,
     col = {
       -- As in COSMIC with Noir: a 1px accent hint on the focused window, and
       -- nothing drawn around the others
