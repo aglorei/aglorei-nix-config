@@ -194,10 +194,17 @@ in {
       notification.position = "top_right";
 
       # Lock after 10 minutes and turn the screens off a minute later, without
-      # suspending (as COSMIC does by default)
+      # suspending (as COSMIC does by default). Timeouts are seconds of idle
+      # time; Noctalia's default of 0 disables a behavior.
       idle.behavior = {
-        lock.enabled = true;
-        screen-off.enabled = true;
+        lock = {
+          enabled = true;
+          timeout = 600;
+        };
+        screen-off = {
+          enabled = true;
+          timeout = 660;
+        };
       };
 
       wallpaper = {
