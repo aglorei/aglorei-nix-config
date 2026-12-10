@@ -140,7 +140,8 @@ hl.on("keybinds.submap", function(name)
 end)
 
 -- Launcher: tap Super, or Super+/. Noctalia has no app library, so Super+A
--- opens the launcher too.
+-- opens the launcher too, which is set to an app grid (noctalia.nix); see
+-- issue #31.
 hl.bind("SUPER + SUPER_L", noctalia("panel-toggle launcher"), { release = true })
 bind("slash", noctalia("panel-toggle launcher"))
 bind("A", noctalia("panel-toggle launcher"))
@@ -171,6 +172,6 @@ hl.bind("XF86AudioPrev", noctalia("media previous"), { locked = true })
 --   Super+X (swap window mode) and Super+Y (toggle tiling for the workspace)
 --   have no Hyprland equivalent; Super+Shift+H/J/K/L already swaps with a
 --   neighbour, and Super+G floats a single window.
---   Super+W (workspace overview): Noctalia has no overview panel. The
---   hyprexpo plugin is the likely candidate; see issue #5.
+--   Super+W (workspace overview): Noctalia has no overview panel for
+--   Hyprland; see issue #30.
 --   Super+Alt+Escape (terminate the compositor) is left out on purpose.

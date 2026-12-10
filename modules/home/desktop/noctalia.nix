@@ -62,10 +62,108 @@ in {
       };
     };
 
-    settings.theme = {
-      mode = "dark";
-      source = "custom";
-      custom_palette = "Noir";
+    # Keys are Noctalia 5.x's TOML names (`noctalia config export full`);
+    # `noctalia config validate` warns on anything unknown. Settings changed in
+    # Noctalia's own settings window are saved to
+    # ~/.local/state/noctalia/settings.toml and override these.
+    settings = {
+      theme = {
+        mode = "dark";
+        source = "custom";
+        custom_palette = "Noir";
+      };
+
+      # A thin floating bar modelled on SpitfireGG/hyprFlake: media on the
+      # left, workspace pills in the centre, status and system stats on the
+      # right. The launcher, wallpaper, clipboard, and session buttons are
+      # dropped: Super opens the launcher, and the control centre has the
+      # session menu.
+      bar.default = {
+        position = "top";
+        thickness = 28;
+        margin_edge = 6;
+        margin_ends = 8;
+        radius = 12;
+        concave_edge_corners = false;
+        shadow = false;
+        start = [
+          "media"
+          "visualizer"
+        ];
+        center = ["workspaces"];
+        end = [
+          "tray"
+          "notifications"
+          "network"
+          "bluetooth"
+          "volume"
+          "brightness"
+          "battery"
+          "cpu"
+          "temp"
+          "ram"
+          "nightlight"
+          "weather"
+          "clock"
+          "control-center"
+        ];
+      };
+
+      widget = {
+        media = {
+          type = "media";
+          max_length = 300.0;
+          title_scroll = "on_hover";
+        };
+        # Noctalia's media widget has no built-in visualizer, so a wave sits
+        # beside it
+        visualizer = {
+          type = "audio_visualizer";
+          show_wave = true;
+          color_1 = noir.orange;
+          color_2 = noir.amber;
+        };
+        # Unlabelled pills: the focused workspace is a long accent pill, the
+        # others short dots
+        workspaces = {
+          type = "workspaces";
+          show_labels = false;
+          focused_color = noir.orange;
+          occupied_color = noir.fg;
+          empty_color = noir.lines;
+        };
+        cpu = {
+          type = "sysmon";
+          stat = "cpu_usage";
+          visualization = "graph";
+        };
+        ram = {
+          type = "sysmon";
+          stat = "ram_used";
+          visualization = "graph";
+        };
+      };
+
+      # App grid, so Super+A reads more like COSMIC's app library
+      shell.launcher.app_grid = true;
+
+      notification.position = "top_right";
+
+      # Lock after 10 minutes and turn the screens off a minute later, without
+      # suspending (as COSMIC does by default)
+      idle.behavior = {
+        lock.enabled = true;
+        screen-off.enabled = true;
+      };
+
+      wallpaper = {
+        directory = "${./assets/wallpapers}";
+        default.path = "${./assets/wallpapers/noir-motoko-kusanagi.webp}";
+      };
+
+      # Weather location comes from IP geolocation, so no place name is
+      # committed to this public repository
+      location.auto_locate = true;
     };
   };
 }
