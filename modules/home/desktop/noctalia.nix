@@ -75,8 +75,8 @@ in {
 
       # A thin floating bar modelled on SpitfireGG/hyprFlake: the control
       # centre, system stats, and media on the left, workspace pills in the
-      # centre, and status on the right. Widgets show icons and numbers rather than
-      # names. The launcher, wallpaper, clipboard, and session buttons are
+      # centre, and status, weather, date, and time on the right. Widgets show
+      # icons and numbers rather than names. The launcher, wallpaper, clipboard, and session buttons are
       # dropped: Super opens the launcher, and the control centre has the
       # session menu.
       bar.default = {
@@ -106,7 +106,7 @@ in {
           (capsule "connectivity" ["network" "bluetooth"])
           (capsule "levels" ["volume" "brightness"])
           (capsule "system" ["battery" "cpu" "ram" "temp"])
-          (capsule "time" ["notifications" "clock"])
+          (capsule "time" ["notifications" "weather" "date" "clock"])
         ];
         start = [
           "control-center"
@@ -114,7 +114,6 @@ in {
           "cpu"
           "ram"
           "temp"
-          "weather"
           "media"
           "visualizer"
         ];
@@ -126,11 +125,22 @@ in {
           "volume"
           "brightness"
           "notifications"
+          "weather"
+          "date"
           "clock"
         ];
       };
 
       widget = {
+        # A mouse (Lucide's rat, vendored with its license) instead of the
+        # default glyph; Noctalia's Tabler font has no rodent. An SVG renders
+        # sharply at fractional scales, and colorize tints it like the other
+        # icons
+        control-center = {
+          type = "control-center";
+          custom_image = "${./assets/icons/rat.svg}";
+          custom_image_colorize = true;
+        };
         media = {
           type = "media";
           max_length = 300.0;
@@ -179,6 +189,11 @@ in {
           type = "weather";
           show_condition = false;
           show_temperature = true;
+        };
+        # ISO 8601, like the rest of the system (ADR 0011)
+        date = {
+          type = "clock";
+          format = "{:%F}";
         };
         clock = {
           type = "clock";
