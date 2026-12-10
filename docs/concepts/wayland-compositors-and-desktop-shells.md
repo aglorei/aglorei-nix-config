@@ -26,6 +26,8 @@ Two complete sessions are installed side by side and picked at the cosmic-greete
 
 Hyprland keys mirror COSMIC's defaults, so the same habits work in both sessions: `Super+T` terminal, `Super+Q` close, `Super+H/J/K/L` (or arrows) focus, `Super+Shift+H/J/K/L` move window, `Super+1..9` switch workspace, `Super+Shift+1..9` move window to workspace, `Super` (tap) or `Super+/` launcher, `Super+Escape` lock, `Print` screenshot, `Alt+Tab` window switcher, `Super+S` stack, `Super+R` resize mode, `Super+Shift+Escape` log out. Shell actions such as the launcher, lock screen, screenshots, and volume go through Noctalia's command line (`noctalia msg`). The full list is in [`binds.lua`](../../modules/home/desktop/hyprland/binds.lua).
 
+Noctalia reads `~/.config/noctalia/config.toml`, generated from `noctalia.nix`. Changes made in its own settings window (`noctalia msg settings-open`) are saved to `~/.local/state/noctalia/settings.toml` instead, and override the Nix values. That is handy for trying a setting out, but once it moves into `noctalia.nix`, delete it from the state file or it keeps shadowing the declared value. `noctalia config export` prints the merged result, and `noctalia config validate` warns about unknown keys.
+
 Editing those Lua files on armin gets completion for Hyprland's `hl` API: the folder's `.luarc.json` points the Lua language server at the stubs shipped with the installed Hyprland.
 
 ## Further reading

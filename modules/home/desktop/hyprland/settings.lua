@@ -42,6 +42,10 @@ hl.monitor({
 
 hl.config({
   general = {
+    -- 10px everywhere: windows to the screen edges and to the bar (whose own
+    -- margin in noctalia.nix is also 10px), and between windows (5px each)
+    gaps_out = 10,
+    gaps_in = 5,
     col = {
       -- As in COSMIC with Noir: a 1px accent hint on the focused window, and
       -- nothing drawn around the others
@@ -49,10 +53,40 @@ hl.config({
       inactive_border = "rgba(00000000)",
     },
   },
+  decoration = {
+    -- COSMIC's default "Round" theme gives windows radius_s, 8 logical px
+    rounding = 8,
+    rounding_power = 2.0,
+  },
   group = {
     col = {
       border_active = noir.orange,
       border_inactive = "rgba(00000000)",
+    },
+    -- A stack's tab bar in Noir: the focused tab is a filled accent block,
+    -- the others raised containers. Locked groups use sage, like the resize
+    -- mode border in binds.lua.
+    groupbar = {
+      -- Bold at a larger size: regular Mononoki is too thin to read at tab height
+      font_family = "Mononoki",
+      font_size = 13,
+      font_weight_active = "bold",
+      font_weight_inactive = "bold",
+      height = 22,
+      gradients = true,
+      indicator_height = 0,
+      rounding = 8,
+      gradient_rounding = 8,
+      col = {
+        active = noir.orange,
+        inactive = noir.slate,
+        locked_active = noir.sage,
+        locked_inactive = noir.slate,
+      },
+      text_color = noir.bg,
+      text_color_inactive = noir.fg,
+      text_color_locked_active = noir.bg,
+      text_color_locked_inactive = noir.fg,
     },
   },
   input = {

@@ -62,10 +62,162 @@ in {
       };
     };
 
-    settings.theme = {
-      mode = "dark";
-      source = "custom";
-      custom_palette = "Noir";
+    # Keys are Noctalia 5.x's TOML names (`noctalia config export full`);
+    # `noctalia config validate` warns on anything unknown. Settings changed in
+    # Noctalia's own settings window are saved to
+    # ~/.local/state/noctalia/settings.toml and override these.
+    settings = {
+      theme = {
+        mode = "dark";
+        source = "custom";
+        custom_palette = "Noir";
+      };
+
+      # A thin floating bar modelled on SpitfireGG/hyprFlake: the control
+      # centre, system stats, and media on the left, workspace pills in the
+      # centre, and status on the right. Widgets show icons and numbers rather than
+      # names. The launcher, wallpaper, clipboard, and session buttons are
+      # dropped: Super opens the launcher, and the control centre has the
+      # session menu.
+      bar.default = {
+        position = "top";
+        thickness = 28;
+        # 10px from the screen edges, matching Hyprland's gaps_out
+        # (hyprland/settings.lua) so the gap above the bar equals the gap
+        # below it, and its ends line up with the windows
+        margin_edge = 10;
+        margin_ends = 10;
+        radius = 12;
+        concave_edge_corners = false;
+        shadow = false;
+        # Related widgets share a capsule, and the wider bar spacing separates
+        # one capsule from the next
+        widget_spacing = 16;
+        capsule_group = let
+          capsule = id: members: {
+            inherit id members;
+            fill = "surface_container";
+            padding = 10.0;
+            radius = 8.0;
+            widget_spacing = 10;
+          };
+        in [
+          (capsule "now-playing" ["media" "visualizer"])
+          (capsule "connectivity" ["network" "bluetooth"])
+          (capsule "levels" ["volume" "brightness"])
+          (capsule "system" ["battery" "cpu" "ram" "temp"])
+          (capsule "time" ["notifications" "clock"])
+        ];
+        start = [
+          "control-center"
+          "battery"
+          "cpu"
+          "ram"
+          "temp"
+          "weather"
+          "media"
+          "visualizer"
+        ];
+        center = ["workspaces"];
+        end = [
+          "tray"
+          "network"
+          "bluetooth"
+          "volume"
+          "brightness"
+          "notifications"
+          "clock"
+        ];
+      };
+
+      widget = {
+        media = {
+          type = "media";
+          max_length = 300.0;
+          title_scroll = "on_hover";
+          # Only take up space while something is playing
+          hide_when_no_media = true;
+        };
+        # Noctalia's media widget has no built-in visualizer, so a wave sits
+        # beside it
+        visualizer = {
+          type = "audio_visualizer";
+          show_wave = true;
+          show_when_idle = false;
+          color_1 = noir.orange;
+          color_2 = noir.amber;
+        };
+        # Unlabelled pills: the focused workspace is a long accent pill, the
+        # others short dots
+        workspaces = {
+          type = "workspaces";
+          show_labels = false;
+          focused_color = noir.orange;
+          occupied_color = noir.fg;
+          empty_color = noir.lines;
+        };
+        # The SSID slides out on hover instead of always taking up space
+        network = {
+          type = "network";
+          peek = true;
+        };
+        # Plain numbers: CPU as a percentage, RAM in GiB
+        cpu = {
+          type = "sysmon";
+          stat = "cpu_usage";
+          visualization = "none";
+          label_show_units = true;
+        };
+        ram = {
+          type = "sysmon";
+          stat = "ram_used";
+          visualization = "none";
+          label_show_units = true;
+        };
+        # Icon and temperature only, without the condition's name
+        weather = {
+          type = "weather";
+          show_condition = false;
+          show_temperature = true;
+        };
+        clock = {
+          type = "clock";
+          format = "{:%H:%M:%S}";
+        };
+      };
+
+      weather.unit = "imperial";
+
+      # App grid, so Super+A reads more like COSMIC's app library
+      shell.launcher.app_grid = true;
+
+      notification.position = "top_right";
+
+      # Lock after 10 minutes and turn the screens off a minute later, without
+      # suspending (as COSMIC does by default)
+      idle.behavior = {
+        lock.enabled = true;
+        screen-off.enabled = true;
+      };
+
+      wallpaper = {
+        directory = "${./assets/wallpapers}";
+        default.path = "${./assets/wallpapers/noir-motoko-kusanagi.webp}";
+      };
+
+      # Weather location comes from IP geolocation, so no place name is
+      # committed to this public repository
+      location.auto_locate = true;
     };
   };
+
+  # The COSMIC NixOS module installs nm-applet, whose autostart entry skips
+  # only COSMIC, KDE, and GNOME, so it would land in the Hyprland tray beside
+  # Noctalia's own network widget. A user entry with Hidden=true masks it.
+  xdg.configFile."autostart/nm-applet.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=Network
+    Hidden=true
+  '';
 }
