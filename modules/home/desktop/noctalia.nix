@@ -73,9 +73,10 @@ in {
         custom_palette = "Noir";
       };
 
-      # A thin floating bar modelled on SpitfireGG/hyprFlake: media on the
-      # left, workspace pills in the centre, status and system stats on the
-      # right. The launcher, wallpaper, clipboard, and session buttons are
+      # A thin floating bar modelled on SpitfireGG/hyprFlake: the control
+      # centre and media on the left, workspace pills in the centre, status and
+      # system stats on the right. Widgets show icons and numbers rather than
+      # names. The launcher, wallpaper, clipboard, and session buttons are
       # dropped: Super opens the launcher, and the control centre has the
       # session menu.
       bar.default = {
@@ -87,25 +88,25 @@ in {
         concave_edge_corners = false;
         shadow = false;
         start = [
+          "control-center"
           "media"
           "visualizer"
         ];
         center = ["workspaces"];
         end = [
           "tray"
-          "notifications"
           "network"
           "bluetooth"
           "volume"
           "brightness"
           "battery"
           "cpu"
-          "temp"
           "ram"
+          "temp"
           "nightlight"
           "weather"
+          "notifications"
           "clock"
-          "control-center"
         ];
       };
 
@@ -132,17 +133,37 @@ in {
           occupied_color = noir.fg;
           empty_color = noir.lines;
         };
+        # The SSID slides out on hover instead of always taking up space
+        network = {
+          type = "network";
+          peek = true;
+        };
+        # Plain numbers: CPU as a percentage, RAM in GiB
         cpu = {
           type = "sysmon";
           stat = "cpu_usage";
-          visualization = "graph";
+          visualization = "none";
+          label_show_units = true;
         };
         ram = {
           type = "sysmon";
           stat = "ram_used";
-          visualization = "graph";
+          visualization = "none";
+          label_show_units = true;
+        };
+        # Icon and temperature only, without the condition's name
+        weather = {
+          type = "weather";
+          show_condition = false;
+          show_temperature = true;
+        };
+        clock = {
+          type = "clock";
+          format = "{:%H:%M:%S}";
         };
       };
+
+      weather.unit = "imperial";
 
       # App grid, so Super+A reads more like COSMIC's app library
       shell.launcher.app_grid = true;
@@ -166,4 +187,14 @@ in {
       location.auto_locate = true;
     };
   };
+
+  # The COSMIC NixOS module installs nm-applet, whose autostart entry skips
+  # only COSMIC, KDE, and GNOME, so it would land in the Hyprland tray beside
+  # Noctalia's own network widget. A user entry with Hidden=true masks it.
+  xdg.configFile."autostart/nm-applet.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=Network
+    Hidden=true
+  '';
 }

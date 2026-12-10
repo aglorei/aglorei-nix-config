@@ -63,9 +63,12 @@ hl.config({
     -- the others raised containers. Locked groups use sage, like the resize
     -- mode border in binds.lua.
     groupbar = {
+      -- Bold at a larger size: regular Mononoki is too thin to read at tab height
       font_family = "Mononoki",
-      font_size = 10,
-      height = 16,
+      font_size = 13,
+      font_weight_active = "bold",
+      font_weight_inactive = "bold",
+      height = 22,
       gradients = true,
       indicator_height = 0,
       rounding = 8,
