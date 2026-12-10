@@ -14,7 +14,7 @@ sudo nixos-rebuild switch --flake .#armin       # build, activate now, and make 
 Other modes:
 
 | Command | Effect |
-|---|---|
+| --- | --- |
 | `nixos-rebuild build --flake .#armin` | Build only; leaves a `./result` link. Good for checking a change compiles. |
 | `sudo nixos-rebuild test --flake .#armin` | Activate now, but don't add a boot entry. A reboot undoes it. |
 | `sudo nixos-rebuild boot --flake .#armin` | Make it the default for next boot without activating now (useful for kernel or initrd changes). |
@@ -41,7 +41,7 @@ When moving to a new NixOS release (for example 26.11 → 27.05), change the `ni
 ## Roll back
 
 | Situation | Action |
-|---|---|
+| --- | --- |
 | The new generation boots but something is wrong | `sudo nixos-rebuild switch --rollback` |
 | It doesn't boot, or the desktop is broken | Reboot, pick an older generation in the systemd-boot menu (press **Space** during boot if the menu is hidden) |
 | You want to inspect history | `nixos-rebuild list-generations` |

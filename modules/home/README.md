@@ -6,7 +6,7 @@ User-level configuration, exported from the flake as `outputs.homeModules.<name>
 ## The portability boundary
 
 | Module | Runs on | Contents |
-|---|---|---|
+| --- | --- | --- |
 | [`desktop/`](desktop/default.nix) | Linux only | Hyprland user settings, Noctalia shell, Noir GTK icons, GUI apps (Ghostty, Zen, chat clients, LibreOffice, mpv) and default apps |
 | [`dev/`](dev/default.nix) | Linux **and** macOS | Shell (zsh, oh-my-zsh, starship, zoxide), git/gpg/ssh, Neovim (LazyVim), tmux, CLI/TUI tools (including Claude Code) and their configs |
 
@@ -15,7 +15,7 @@ User-level configuration, exported from the flake as `outputs.homeModules.<name>
 ## Layout of `dev/`
 
 | File | Contents |
-|---|---|
+| --- | --- |
 | [`assets/`](dev/assets) | Plain config files deployed as-is (Lua, TOML, themes) |
 | [`editor.nix`](dev/editor.nix) | Neovim and the LazyVim config in [`assets/nvim/`](dev/assets/nvim) |
 | [`git.nix`](dev/git.nix) | git defaults (identity and signing are per person, see [`home/`](../../home)), gpg-agent, ssh, gh CLI (also git's credential helper for GitHub) |

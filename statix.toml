@@ -1,0 +1,11 @@
+# statix lints Nix in the editor (LazyVim). Two rules are off because they
+# flag this repo's deliberate style; see docs/style.md:
+#   repeated_keys: modules group dotted keys by topic (`programs.zsh` and
+#     `programs.git` in separate commented sections) rather than merging them
+#     into one `programs = { ... }` block.
+#   manual_inherit_from: palette mappings keep `red = noir.red;` beside
+#     renamed entries like `green = noir.sage;` so every role reads the same.
+disabled = [
+  "repeated_keys",
+  "manual_inherit_from",
+]

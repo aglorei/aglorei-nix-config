@@ -6,7 +6,7 @@ Framework Laptop 13 Pro: Intel Core Ultra X9 388H (Panther Lake, Xe3 graphics), 
 ## Files
 
 | File | What it does |
-|---|---|
+| --- | --- |
 | [`default.nix`](default.nix) | Host entry point: imports shared modules, sets the hostname, wires home-manager in as a NixOS module |
 | [`disko.nix`](disko.nix) | Declarative partitioning and formatting; also generates `fileSystems` and `swapDevices` |
 | [`hardware-configuration.nix`](hardware-configuration.nix) | Kernel modules detected by `nixos-generate-config` (no filesystems; disko owns those) |
@@ -33,7 +33,7 @@ Background: [LUKS](../../docs/concepts/luks.md), [btrfs subvolumes](../../docs/c
 ## Things that live outside the repo
 
 | Path on the laptop | Why it is not in git |
-|---|---|
+| --- | --- |
 | `/persist/secrets/aglorei.passwd` | Login password hash; the repo is public |
 
 ## Hardware notes

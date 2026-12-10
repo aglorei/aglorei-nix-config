@@ -14,6 +14,7 @@
 - Sort `imports` alphabetically within each group (flake inputs, `outputs` modules, local files), and package lists alphabetically within each commented group.
 - Comments explain **why**, not what. Link a doc or upstream issue when the reason is long.
 - Platform checks use `pkgs.stdenv.hostPlatform.isLinux` / `isDarwin` (the bare `stdenv.isLinux` form is deprecated).
+- Dotted keys may repeat a prefix (`programs.zsh`, later `programs.git`) so each topic keeps its own commented section; don't merge them into one `programs = { ... }` block. `statix.toml` turns off the lints that disagree (`repeated_keys`, `manual_inherit_from`).
 - Anything under `modules/home/dev/` must evaluate on macOS. Linux-only settings belong in `modules/home/desktop/` or behind a platform check.
 
 ## Documentation

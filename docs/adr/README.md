@@ -4,7 +4,7 @@
 An ADR captures one decision: the situation that forced it, what was chosen, what was rejected, and what it costs. They answer "why is it like this?" months later.
 
 | ADR | Decision | Status |
-|---|---|---|
+| --- | --- | --- |
 | [0001](0001-record-architecture-decisions.md) | Record decisions as ADRs | Accepted |
 | [0002](0002-nixos-as-linux-distribution.md) | NixOS as the Linux distribution | Accepted |
 | [0003](0003-portable-dev-profile.md) | Portable dev profile shared with macOS | Accepted |

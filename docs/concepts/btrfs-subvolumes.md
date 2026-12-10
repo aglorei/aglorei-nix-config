@@ -14,7 +14,7 @@ Naming subvolumes with an `@` prefix (`@root`, `@home`) is a widely used convent
 [`hosts/armin/disko.nix`](../../hosts/armin/disko.nix) creates six subvolumes inside the encrypted volume, each with a different lifecycle:
 
 | Subvolume | Mounted at | Lifecycle |
-|---|---|---|
+| --- | --- | --- |
 | `@root` | `/` | Recreated empty every boot ([impermanence](impermanence.md)) |
 | `@nix` | `/nix` | Persistent; rebuildable from the repo |
 | `@persist` | `/persist` | Persistent; explicitly chosen system state and secrets |

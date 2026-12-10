@@ -6,7 +6,7 @@
 On macOS, the window server, Dock, menu bar, and Spotlight are one product. On Linux they are separate, replaceable layers:
 
 | Layer | Job | Examples |
-|---|---|---|
+| --- | --- | --- |
 | **Wayland** | The *protocol* apps use to talk to the display server | (a spec, not a program) |
 | **Compositor** | The display server: draws windows, handles input, manages monitors, decides window layout | Hyprland, niri, Mutter (GNOME), KWin (KDE), cosmic-comp |
 | **Desktop shell** | The surrounding UI: panel/bar, launcher, notifications, lock screen, quick settings | Noctalia, waybar + fuzzel + mako, GNOME Shell |
