@@ -74,8 +74,8 @@ in {
       };
 
       # A thin floating bar modelled on SpitfireGG/hyprFlake: the control
-      # centre and media on the left, workspace pills in the centre, status and
-      # system stats on the right. Widgets show icons and numbers rather than
+      # centre, system stats, and media on the left, workspace pills in the
+      # centre, and status on the right. Widgets show icons and numbers rather than
       # names. The launcher, wallpaper, clipboard, and session buttons are
       # dropped: Super opens the launcher, and the control centre has the
       # session menu.
@@ -89,14 +89,14 @@ in {
         shadow = false;
         # Related widgets share a capsule, and the wider bar spacing separates
         # one capsule from the next
-        widget_spacing = 10;
+        widget_spacing = 16;
         capsule_group = let
           capsule = id: members: {
             inherit id members;
             fill = "surface_container";
-            padding = 8.0;
+            padding = 10.0;
             radius = 8.0;
-            widget_spacing = 6;
+            widget_spacing = 10;
           };
         in [
           (capsule "now-playing" ["media" "visualizer"])
@@ -107,6 +107,11 @@ in {
         ];
         start = [
           "control-center"
+          "battery"
+          "cpu"
+          "ram"
+          "temp"
+          "weather"
           "media"
           "visualizer"
         ];
@@ -117,11 +122,6 @@ in {
           "bluetooth"
           "volume"
           "brightness"
-          "battery"
-          "cpu"
-          "ram"
-          "temp"
-          "weather"
           "notifications"
           "clock"
         ];
@@ -132,12 +132,15 @@ in {
           type = "media";
           max_length = 300.0;
           title_scroll = "on_hover";
+          # Only take up space while something is playing
+          hide_when_no_media = true;
         };
         # Noctalia's media widget has no built-in visualizer, so a wave sits
         # beside it
         visualizer = {
           type = "audio_visualizer";
           show_wave = true;
+          show_when_idle = false;
           color_1 = noir.orange;
           color_2 = noir.amber;
         };
