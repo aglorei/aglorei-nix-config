@@ -12,6 +12,8 @@ macOS has a rough equivalent in its permission prompts for screen recording and 
 - Installing COSMIC and Hyprland pulls in their portal backends (`xdg-desktop-portal-cosmic`, `xdg-desktop-portal-hyprland`, plus a GTK backend for file pickers).
 - Each backend ships a `<desktop>-portals.conf` file. `xdg-desktop-portal` picks the one matching the session's `XDG_CURRENT_DESKTOP`, so the two sessions don't fight over which backend to use. No custom `xdg.portal.config` is needed unless something misbehaves.
 
+Screen sharing under Hyprland goes through `xdg-desktop-portal-hyprland`: when an app such as Zen asks to share, its picker offers a whole monitor, a single window, or a region, and PipeWire carries the video stream.
+
 When screen sharing (browser video calls) or file pickers fail in one session:
 
 ```sh
