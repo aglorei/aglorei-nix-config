@@ -49,10 +49,37 @@ hl.config({
       inactive_border = "rgba(00000000)",
     },
   },
+  decoration = {
+    -- COSMIC's default "Round" theme gives windows radius_s, 8 logical px
+    rounding = 8,
+    rounding_power = 2.0,
+  },
   group = {
     col = {
       border_active = noir.orange,
       border_inactive = "rgba(00000000)",
+    },
+    -- A stack's tab bar in Noir: the focused tab is a filled accent block,
+    -- the others raised containers. Locked groups use sage, like the resize
+    -- mode border in binds.lua.
+    groupbar = {
+      font_family = "Mononoki",
+      font_size = 10,
+      height = 16,
+      gradients = true,
+      indicator_height = 0,
+      rounding = 8,
+      gradient_rounding = 8,
+      col = {
+        active = noir.orange,
+        inactive = noir.slate,
+        locked_active = noir.sage,
+        locked_inactive = noir.slate,
+      },
+      text_color = noir.bg,
+      text_color_inactive = noir.fg,
+      text_color_locked_active = noir.bg,
+      text_color_locked_inactive = noir.fg,
     },
   },
   input = {
