@@ -87,6 +87,24 @@ in {
         radius = 12;
         concave_edge_corners = false;
         shadow = false;
+        # Related widgets share a capsule, and the wider bar spacing separates
+        # one capsule from the next
+        widget_spacing = 10;
+        capsule_group = let
+          capsule = id: members: {
+            inherit id members;
+            fill = "surface_container";
+            padding = 8.0;
+            radius = 8.0;
+            widget_spacing = 6;
+          };
+        in [
+          (capsule "now-playing" ["media" "visualizer"])
+          (capsule "connectivity" ["network" "bluetooth"])
+          (capsule "levels" ["volume" "brightness"])
+          (capsule "system" ["battery" "cpu" "ram" "temp"])
+          (capsule "time" ["notifications" "clock"])
+        ];
         start = [
           "control-center"
           "media"
@@ -103,7 +121,6 @@ in {
           "cpu"
           "ram"
           "temp"
-          "nightlight"
           "weather"
           "notifications"
           "clock"
