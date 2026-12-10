@@ -73,13 +73,7 @@
       # Any user on any platform; needs --impure, which also exposes
       # currentSystem. CI evaluates it pure, as aarch64-darwin.
       portable =
-        mkHome
-        (
-          if builtins ? currentSystem
-          then builtins.currentSystem
-          else "aarch64-darwin"
-        )
-        [./home/portable.nix];
+        mkHome (builtins.currentSystem or "aarch64-darwin") [./home/portable.nix];
     };
   };
 }

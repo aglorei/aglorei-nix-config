@@ -4,7 +4,7 @@
 Short primers on the technologies this repo relies on: what each one is, how this repo uses it, and where to read more. Each is meant to be read in a couple of minutes; the linked sources go deeper.
 
 | Concept | One-line summary |
-|---|---|
+| --- | --- |
 | [Nix flakes and generations](nix-flakes-and-generations.md) | How this repo becomes a running system, and how rollback works |
 | [LUKS](luks.md) | Full-disk encryption beneath the filesystem |
 | [btrfs subvolumes](btrfs-subvolumes.md) | One filesystem, several independently mountable trees |
