@@ -210,14 +210,18 @@ in {
 
       # Lock after 10 minutes and turn the screens off a minute later, without
       # suspending (as COSMIC does by default). Timeouts are seconds of idle
-      # time; Noctalia's default of 0 disables a behavior.
+      # time; Noctalia's default of 0 disables a behavior. A behavior's name is
+      # only a label: without an `action`, Noctalia ignores it ("needs an
+      # action"). Note the underscore in `screen_off`.
       idle.behavior = {
         lock = {
           enabled = true;
+          action = "lock";
           timeout = 600;
         };
         screen-off = {
           enabled = true;
+          action = "screen_off";
           timeout = 660;
         };
       };
