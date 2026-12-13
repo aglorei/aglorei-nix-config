@@ -90,9 +90,20 @@ hl.config({
     },
   },
   input = {
+    -- Click to focus, as in COSMIC with "Focus follows cursor" off: moving the
+    -- pointer over a window does not take keyboard focus from another
+    follow_mouse = 0,
+    -- Mouse speed set in COSMIC (libinput acceleration speed, -1 to 1, with
+    -- the default adaptive profile), so pointers move the same in both sessions
+    sensitivity = -0.6,
     touchpad = {
       natural_scroll = true,
     },
+  },
+  cursor = {
+    -- Keyboard focus changes leave the pointer where it is, as in COSMIC with
+    -- "Cursor follows focus" off
+    no_warps = true,
   },
   binds = {
     -- Focus moves through a group's tabs before leaving it, like a COSMIC stack
@@ -103,6 +114,13 @@ hl.config({
     -- being upscaled and blurry on the fractionally scaled displays
     force_zero_scaling = true,
   },
+})
+
+-- COSMIC's mouse speed doesn't apply to the touchpad, which keeps libinput's
+-- default; input.sensitivity above would otherwise slow it down too
+hl.device({
+  name = "pixa3854:00-093a:1343-touchpad",
+  sensitivity = 0,
 })
 
 -- Four-finger vertical swipe switches workspaces, as in COSMIC
