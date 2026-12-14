@@ -25,14 +25,15 @@ Deviations from release-please's out-of-the-box behavior:
 | `bootstrap-sha` | No prior release means the first release pull request covers all of history | Default | History was short (29 commits) and every title followed Conventional Commits. A repository with long or inconsistent history should set `bootstrap-sha` to start the changelog at a chosen commit. |
 | `initial-version` | `1.0.0` | Default | Semantic versions carry no API meaning for a configuration repository. |
 
-One workflow-level deviation: pull requests opened with `GITHUB_TOKEN` don't trigger other workflows, so the required `yamllint` check would never run on the release pull request. [`build.yml`](../../.github/workflows/build.yml) accepts `workflow_dispatch`, and `release.yml` dispatches it on the release branch after each run. Dependabot's pull requests trigger `build` on their own.
+The workflow itself is stock. Pull requests that release-please opens with `GITHUB_TOKEN` trigger [`build`](../../.github/workflows/build.yml) like any other, but GitHub holds those runs until someone with write access approves them ([GitHub docs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)). Release pull requests are merged by hand anyway, so approving the latest run is part of merging. Dependabot's pull requests run `build` without approval.
 
 ## Alternatives considered
 
-- **A scheduled workflow that runs `nix flake update` and opens one pull request** (the original plan in #35): it could list per-package version changes in the commit, but it needed custom scripting and a dispatch or token for CI. Package-level summaries are tracked as their own issue.
+- **A scheduled workflow that runs `nix flake update` and opens one pull request** (the original plan in #35): it could list per-package version changes in the commit, but it needed custom scripting. Package-level summaries are tracked as their own issue.
 - **`DeterminateSystems/update-flake-lock`:** a single grouped pull request with no per-input changelog entries.
 - **Grouping Dependabot's `nix` updates:** fewer pull requests, but one changelog entry for all inputs, and the grouped format for `nix` is undocumented.
-- **A GitHub App or personal access token for release-please:** its pull requests would trigger CI directly, at the cost of a secret to create and rotate.
+- **A GitHub App or personal access token for release-please:** its pull requests would run CI without approval, at the cost of a secret to create and rotate.
+- **Dispatching `build` from `release.yml` (`workflow_dispatch`):** runs unattended, but the check runs aren't associated with the pull request, so they don't show in its checks list and may not satisfy the required check. It also needs `actions: write`.
 - **Hiding `deps` or using `fix(deps)`:** hiding loses the record of what changed; `fix` puts dependency bumps under "Bug Fixes".
 
 ## Consequences
