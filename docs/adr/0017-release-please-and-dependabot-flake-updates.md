@@ -33,7 +33,6 @@ The workflow itself is stock. Pull requests that release-please opens with `GITH
 - **`DeterminateSystems/update-flake-lock`:** a single grouped pull request with no per-input changelog entries.
 - **Grouping Dependabot's `nix` updates:** fewer pull requests, but one changelog entry for all inputs, and the grouped format for `nix` is undocumented.
 - **A GitHub App or personal access token for release-please:** its pull requests would run CI without approval, at the cost of a secret to create and rotate.
-- **Dispatching `build` from `release.yml` (`workflow_dispatch`):** runs unattended, but the check runs aren't associated with the pull request, so they don't show in its checks list and may not satisfy the required check. It also needs `actions: write`.
 - **Hiding `deps` or using `fix(deps)`:** hiding loses the record of what changed; `fix` puts dependency bumps under "Bug Fixes".
 
 ## Consequences
