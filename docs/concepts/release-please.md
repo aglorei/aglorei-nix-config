@@ -5,11 +5,11 @@
 
 **release-please** is a Google tool, run here as a GitHub Action, that turns [Conventional Commits](https://www.conventionalcommits.org/) on the default branch into a changelog and version numbers. Instead of releasing on every merge, it keeps one **release pull request** open and rewrites it after each push: the proposed `CHANGELOG.md` entry and the next version. Merging that pull request tags the commit and publishes a GitHub release.
 
-The version comes from commit types: a breaking change bumps the major version, `feat` the minor, and any other visible type the patch. The current version lives in a **manifest** (`.release-please-manifest.json`).
+The version comes from commit types: a breaking change bumps the major version, `feat` the minor, and any other visible type the patch. Each release takes only the largest of these bumps, however many commits it contains. The current version lives in a **manifest** (`.release-please-manifest.json`).
 
 ## How this repo uses it
 
-[`.github/workflows/release.yml`](../../.github/workflows/release.yml) runs it on every push to `main`, using [`release-please-config.json`](../../release-please-config.json). The `simple` release type only maintains `CHANGELOG.md` and `version.txt`; there's no package to publish.
+[`.github/workflows/release.yml`](../../.github/workflows/release.yml) runs it on every push to `main`, using [`release-please-config.json`](../../release-please-config.json). The `simple` release type only maintains [`CHANGELOG.md`](../../CHANGELOG.md) and the version in [`.release-please-manifest.json`](../../.release-please-manifest.json); there's no package to publish.
 
 | Commit type | In the changelog |
 | --- | --- |
