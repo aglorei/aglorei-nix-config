@@ -109,7 +109,7 @@ The offset changes only if the swapfile is recreated.
 - **Impermanence:** `sudo touch /etc/canary`, reboot, and confirm `/etc/canary` is gone, while Wi-Fi, your password, and Bluetooth pairings remain.
 - **Graphics:** `nix shell nixpkgs#libva-utils --command vainfo` reports the iHD driver.
 - **Firmware and fingerprint:** `fwupdmgr get-devices`; `fprintd-enroll`.
-- **Power:** `powerprofilesctl list`; lid close/open suspends and resumes.
+- **Power:** `powerprofilesctl list`; `busctl get-property org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager HandleLidSwitch` reports `suspend-then-hibernate`; closing the lid suspends, and after two hours the laptop hibernates ([ADR 0018](../adr/0018-power-and-idle-policy.md)).
 - **Sessions:** log out and try Hyprland from the greeter; `Super+T` opens Ghostty. To theme COSMIC, follow [the COSMIC Noir theme guide](cosmic-noir-theme.md).
 - **Rollback:** reboot and confirm older generations appear in the boot menu.
 

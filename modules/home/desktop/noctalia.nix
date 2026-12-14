@@ -208,21 +208,38 @@ in {
 
       notification.position = "top_right";
 
-      # Lock after 10 minutes and turn the screens off a minute later, without
-      # suspending (as COSMIC does by default). Timeouts are seconds of idle
-      # time; Noctalia's default of 0 disables a behavior. A behavior's name is
-      # only a label: without an `action`, Noctalia ignores it ("needs an
-      # action"). Note the underscore in `screen_off`.
-      idle.behavior = {
-        lock = {
-          enabled = true;
-          action = "lock";
-          timeout = 600;
-        };
-        screen-off = {
-          enabled = true;
-          action = "screen_off";
-          timeout = 660;
+      # Lock after 10 minutes, turn the screens off a minute later, and
+      # suspend at 15 minutes (COSMIC's default). Suspend runs
+      # suspend-then-hibernate, like closing the lid, because the firmware's
+      # s2idle keeps draining; Noctalia's native `suspend` action would only
+      # suspend. See docs/adr/0018-power-and-idle-policy.md. Timeouts are
+      # seconds of idle time; Noctalia's default of 0 disables a behavior. A
+      # behavior's name is only a label: without an `action`, Noctalia ignores
+      # it ("needs an action"). Note the underscore in `screen_off`.
+      idle = {
+        # Nix sorts attribute names, so spell out the evaluation order
+        behavior_order = [
+          "lock"
+          "screen-off"
+          "suspend"
+        ];
+        behavior = {
+          lock = {
+            enabled = true;
+            action = "lock";
+            timeout = 600;
+          };
+          screen-off = {
+            enabled = true;
+            action = "screen_off";
+            timeout = 660;
+          };
+          suspend = {
+            enabled = true;
+            action = "command";
+            command = "systemctl suspend-then-hibernate";
+            timeout = 900;
+          };
         };
       };
 
