@@ -35,9 +35,14 @@ When several input pull requests are open, merge them one at a time; Dependabot 
 
 ## Cut a release
 
-release-please keeps a pull request titled `chore(main): release <version>` open, listing everything merged since the last release. Merge it whenever a release point is useful (for example, after a batch of updates has been running fine for a few days):
+release-please keeps a pull request titled `chore(main): release <version>` open, listing everything merged since the last release. Merge it whenever a release point is useful (for example, after a batch of updates has been running fine for a few days).
+
+GitHub holds `build` runs on release-please's pull requests until someone approves them. Approve the latest one (**Approve and run** on the pull request, or from the command line), wait for it to pass, then approve and merge the pull request:
 
 ```sh
+run=$(gh run list --workflow build.yml --branch release-please--branches--main --limit 1 --json databaseId --jq '.[0].databaseId')
+gh api --method POST "repos/{owner}/{repo}/actions/runs/${run}/approve"
+gh run watch "${run}" --exit-status
 gh pr review <number> --approve
 gh pr merge <number> --squash
 ```
