@@ -20,7 +20,7 @@ The version comes from commit types: a breaking change bumps the major version, 
 | `revert` | Reverts |
 | `chore`, `docs`, `style`, `refactor`, `test`, `build`, `ci` | Hidden |
 
-A squash commit can carry several entries: release-please splits the body on blank lines followed by a type prefix. Merge with the default `gh pr merge --squash` body to keep them. Rationale and deviations from the defaults: [ADR 0017](../adr/0017-release-please-and-dependabot-flake-updates.md).
+A squash commit can carry several entries: release-please splits the body on blank lines followed by a type prefix. Merge with the default squash body (no `--body`) to keep them. Rationale and deviations from the defaults: [ADR 0017](../adr/0017-release-please-and-dependabot-flake-updates.md).
 
 ## Further reading
 

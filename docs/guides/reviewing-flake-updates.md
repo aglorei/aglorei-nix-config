@@ -24,9 +24,10 @@ Dependabot opens one pull request per outdated `flake.lock` input each week, tit
    sudo nixos-rebuild switch --flake .#armin
    ```
 
-4. Merge, keeping the default squash body so the `deps:` line reaches the changelog:
+4. Approve and merge, keeping the default squash body so the `deps:` line reaches the changelog. The ruleset requires a code-owner approval; Dependabot authored the pull request, so your approval counts and no admin bypass is needed:
 
    ```sh
+   gh pr review <number> --approve
    gh pr merge <number> --squash
    ```
 
@@ -37,6 +38,7 @@ When several input pull requests are open, merge them one at a time; Dependabot 
 release-please keeps a pull request titled `chore(main): release <version>` open, listing everything merged since the last release. Merge it whenever a release point is useful (for example, after a batch of updates has been running fine for a few days):
 
 ```sh
+gh pr review <number> --approve
 gh pr merge <number> --squash
 ```
 

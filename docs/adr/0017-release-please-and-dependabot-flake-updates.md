@@ -41,5 +41,5 @@ One workflow-level deviation: pull requests opened with `GITHUB_TOKEN` don't tri
 - The changelog records input revisions, not package versions; which packages changed still needs `nvd diff`.
 - Every lock update raises the pending patch version. Releases are only cut when the release pull request is merged, so the cadence is a manual choice.
 - Squash merges must keep the default commit body (no explicit `--body`), or multi-commit pull requests lose changelog entries.
-- release-please needs "Allow GitHub Actions to create and approve pull requests" enabled on the repository.
+- release-please needs "Allow GitHub Actions to create and approve pull requests". That setting, the Actions allow-list, and the code-owner approval gate ([`.github/CODEOWNERS`](../../.github/CODEOWNERS)) are managed in `aglorei/aglorei-infra-github` (its ADR 0008). Bot-authored pull requests (Dependabot, release-please) can be approved by the owner and merged normally; only the owner's own pull requests need `gh pr merge --squash --admin`.
 - A manual `nix flake update` should be committed as `deps: Update flake inputs` (or one `deps: Bump` line per input) to stay in the changelog.
