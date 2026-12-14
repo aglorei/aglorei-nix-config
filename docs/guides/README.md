@@ -7,6 +7,7 @@ Step-by-step runbooks. Each assumes you're in the repo root unless it says other
 | --- | --- |
 | [Install](install.md) | Installing NixOS on `armin` from scratch (or reinstalling) |
 | [Rebuild and rollback](rebuild-and-rollback.md) | Applying changes, updating inputs, undoing a bad change, freeing disk space |
+| [Reviewing flake updates](reviewing-flake-updates.md) | Testing and merging Dependabot's weekly `flake.lock` pull requests, and cutting a release |
 | [Persisting new state](persisting-new-state.md) | Something forgets its settings after a reboot |
 | [Firmware updates](firmware-updates.md) | Updating BIOS and device firmware |
 | [macOS setup](macos-setup.md) | Moving a Mac from `aglorei-dotfiles` to this repo |

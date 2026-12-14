@@ -1,0 +1,43 @@
+<!-- markdownlint-disable MD013 -->
+# Reviewing flake updates
+
+Dependabot opens one pull request per outdated `flake.lock` input each week, titled `deps: Bump <input> from <old> to <new>`. CI only evaluates the configurations; this guide checks that the update builds and behaves on `armin` before merging. Background: [ADR 0017](../adr/0017-release-please-and-dependabot-flake-updates.md).
+
+## Review an update
+
+1. Check out the pull request:
+
+   ```sh
+   gh pr checkout <number>
+   ```
+
+2. Build without activating, and see which packages change:
+
+   ```sh
+   nixos-rebuild build --flake .#armin
+   nix run nixpkgs#nvd -- diff /run/current-system result
+   ```
+
+3. If the changes look right, apply them and use the system for a while (see [Rebuild and rollback](rebuild-and-rollback.md) if something breaks):
+
+   ```sh
+   sudo nixos-rebuild switch --flake .#armin
+   ```
+
+4. Merge, keeping the default squash body so the `deps:` line reaches the changelog:
+
+   ```sh
+   gh pr merge <number> --squash
+   ```
+
+When several input pull requests are open, merge them one at a time; Dependabot rebases the rest onto the new `flake.lock`. Inputs that follow `nixpkgs` (home-manager, disko, nixos-hardware) are best tested after the `nixpkgs` bump lands.
+
+## Cut a release
+
+release-please keeps a pull request titled `chore(main): release <version>` open, listing everything merged since the last release. Merge it whenever a release point is useful (for example, after a batch of updates has been running fine for a few days):
+
+```sh
+gh pr merge <number> --squash
+```
+
+Merging tags the commit, publishes a GitHub release, and updates `CHANGELOG.md`.
