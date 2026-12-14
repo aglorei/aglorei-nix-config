@@ -1,0 +1,34 @@
+---
+name: release
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+
+    permissions:
+      actions: write
+      contents: write
+      issues: write
+      pull-requests: write
+
+    steps:
+      # Reads release-please-config.json and .release-please-manifest.json;
+      # see docs/adr/0017-release-please-and-dependabot-flake-updates.md
+      - uses: googleapis/release-please-action@v5
+        id: release
+
+      # Pull requests opened with GITHUB_TOKEN don't trigger other workflows,
+      # so dispatch build to run the required checks on the release branch
+      - if: steps.release.outputs.pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.release.outputs.pr }}
+        run: >-
+          gh workflow run build.yml
+          --repo "$GITHUB_REPOSITORY"
+          --ref "$(jq --raw-output .headBranchName <<< "$PR")"

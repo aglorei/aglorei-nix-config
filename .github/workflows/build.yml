@@ -10,6 +10,9 @@ on:
       - main
   schedule:
     - cron: 0 6 * * 3
+  # Lets release.yml run the required checks on release-please's pull
+  # request, which GITHUB_TOKEN can't trigger through pull_request
+  workflow_dispatch:
 
 jobs:
   # Job name is a required status check on main; keep it in sync with

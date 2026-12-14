@@ -1,7 +1,20 @@
 ---
 version: 2
 updates:
+  # The deps prefix puts these bumps under "Dependencies" in CHANGELOG.md;
+  # see docs/adr/0017-release-please-and-dependabot-flake-updates.md
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    commit-message:
+      prefix: deps
+
+  # One pull request per flake.lock input, each staying on the branch its
+  # input tracks (nixos-26.11 stays on nixos-26.11)
+  - package-ecosystem: nix
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: deps
