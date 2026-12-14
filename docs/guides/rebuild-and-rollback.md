@@ -28,13 +28,15 @@ nix store diff-closures /run/current-system ./result
 
 ## Update inputs
 
+Dependabot opens a pull request per outdated input each week; see [Reviewing flake updates](reviewing-flake-updates.md). To update by hand instead:
+
 ```sh
 nix flake update                     # all inputs
 nix flake update nixos-hardware      # just one
 sudo nixos-rebuild switch --flake .#armin
 ```
 
-Commit `flake.lock` in its own pull request so an update is easy to revert.
+Commit `flake.lock` in its own pull request, as `deps: Update flake inputs`, so an update is easy to revert and shows up under "Dependencies" in [`CHANGELOG.md`](../../CHANGELOG.md).
 
 When moving to a new NixOS release (for example 26.11 → 27.05), change the `nixos-26.11` and `release-26.11` URLs in [`flake.nix`](../../flake.nix) together, plus the home-manager command in the root README. Never change `system.stateVersion` or `home.stateVersion`.
 
