@@ -60,7 +60,7 @@ Under **Settings → Time & language → Date & time**, in **Date & time format*
 Under **Settings → Power & battery**:
 
 - **Turn off the screen after:** 10 minutes. Noctalia locks at 10 minutes and turns the screens off a minute later.
-- **Automatic suspend when plugged in** and **on battery power:** 15 minutes. Noctalia doesn't suspend on idle yet; see [#41](https://github.com/aglorei/aglorei-nix-config/issues/41).
+- **Automatic suspend when plugged in** and **on battery power:** 15 minutes. Noctalia also suspends at 15 minutes, but with suspend-then-hibernate, so it hibernates after two hours; COSMIC's idle suspend is a plain suspend and can't be changed. See [ADR 0018](../adr/0018-power-and-idle-policy.md).
 
 COSMIC has no separate lock timeout. Check whether the session locks when the screen turns off; if it doesn't, lock by hand with `Super+Escape`.
 

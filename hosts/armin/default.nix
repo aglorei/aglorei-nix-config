@@ -29,6 +29,17 @@
   boot.resumeDevice = "/dev/mapper/cryptroot";
   boot.kernelParams = ["resume_offset=533760"];
 
+  # The firmware only offers s2idle, which keeps draining the battery, so
+  # closing the lid (on battery or AC) suspends and then hibernates after
+  # HibernateDelaySec. Docked, with an external display, the lid is ignored.
+  # Noctalia's idle suspend runs the same; see docs/adr/0018-power-and-idle-policy.md.
+  services.logind.settings.Login = {
+    HandleLidSwitch = "suspend-then-hibernate";
+    HandleLidSwitchExternalPower = "suspend-then-hibernate";
+    HandleLidSwitchDocked = "ignore";
+  };
+  systemd.sleep.settings.Sleep.HibernateDelaySec = "2h";
+
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
