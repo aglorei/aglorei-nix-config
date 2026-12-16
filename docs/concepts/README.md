@@ -13,3 +13,4 @@ Short primers on the technologies this repo relies on: what each one is, how thi
 | [XDG desktop portals](xdg-portals.md) | How sandboxed apps get file pickers and screen sharing |
 | [keyd](keyd.md) | Key remapping below the compositor, for every session and the TTY |
 | [release-please](release-please.md) | Turning Conventional Commits into a changelog and version numbers |
+| [GitHub Actions `workflow_run`](github-actions-workflow-run.md) | Running a privileged workflow after an unprivileged one, safely |

@@ -11,6 +11,16 @@ on:
   schedule:
     - cron: 0 6 * * 3
 
+# Read-only on every trigger; anything that writes runs in release.yml
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its older, now-superseded run. Pushes
+# to main group by commit and are never cancelled; release.yml needs each one.
+concurrency:
+  group: build-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   # Job name is a required status check on main; renaming it means
   # updating the default-branch ruleset too.
@@ -46,3 +56,34 @@ jobs:
       - run: >-
           nix eval --raw
           '.#homeConfigurations.portable.activationPackage.drvPath'
+
+  # Builds armin's full system (#9), which flake check only evaluates. The
+  # closure manifest (one name-version per line) is what release.yml attaches
+  # to each release; see docs/adr/0019-*.md
+  nix-build-armin:
+    # A configuration that doesn't evaluate can't build
+    needs: nix-flake-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: DeterminateSystems/nix-installer-action@v23
+
+      - id: build
+        run: >-
+          echo "toplevel=$(nix build --no-link --print-out-paths
+          '.#nixosConfigurations.armin.config.system.build.toplevel')"
+          >> "$GITHUB_OUTPUT"
+
+      - run: >-
+          nix path-info --recursive '${{ steps.build.outputs.toplevel }}'
+          | sed 's|^/nix/store/[a-z0-9]*-||'
+          | sort > armin-closure.txt
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: armin-closure
+          path: armin-closure.txt
+          retention-days: 7
