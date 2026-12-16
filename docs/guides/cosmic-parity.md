@@ -71,7 +71,7 @@ COSMIC has no separate lock timeout. Check whether the session locks when the sc
 
 ## What doesn't carry over
 
-- Noctalia's control centre and audio visualizer have no COSMIC equivalent; COSMIC spreads quick settings across its panel applets.
+- Noctalia's control centre (`Super+C` in Hyprland) and audio visualizer have no COSMIC equivalent; COSMIC spreads quick settings across its panel applets.
 - COSMIC shows notifications at the top centre, not the top right, and has no setting for it.
 - `Shift+Print` takes a full-screen screenshot in Hyprland; in COSMIC, `Print` opens the screenshot tool, which has a full-screen option.
 
