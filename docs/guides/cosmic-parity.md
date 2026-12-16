@@ -20,7 +20,7 @@ Under **Settings → Applications → Legacy applications**, set **Scaling of X1
 
 Under **Settings → Desktop → Window management**:
 
-Leave **Focus follows cursor** and **Cursor follows focus** off (the defaults). Hyprland is click to focus too (`input.follow_mouse = 0`), and doesn't move the pointer when focus changes from the keyboard (`cursor.no_warps = true`).
+Turn **Focus follows cursor** on; Hyprland focuses the window under the pointer (`input.follow_mouse = 1`). Leave **Cursor follows focus** off (the default); Hyprland doesn't move the pointer when focus changes from the keyboard (`cursor.no_warps = true`).
 
 The maximize and minimize buttons stay; Hyprland windows have no title bars, but COSMIC's are useful.
 
@@ -78,7 +78,7 @@ COSMIC has no separate lock timeout. Check whether the session locks when the sc
 ## Verify
 
 - `Super`, `Super+/`, `Super+A`, `Super+R`, `Super+S`, `Super+Tab`, and `Super+Shift` with a direction act as they do in Hyprland.
-- Moving the pointer over another window doesn't focus it; clicking does.
+- Moving the pointer over another window focuses it, and moving focus with the keyboard leaves the pointer where it is.
 - Zoom's text is as crisp as Ghostty's.
-- `cat ~/.config/cosmic/com.system76.CosmicComp/v1/focus_follows_cursor` prints `false`.
+- `cat ~/.config/cosmic/com.system76.CosmicComp/v1/focus_follows_cursor` prints `true`.
 - Settings survive a reboot.

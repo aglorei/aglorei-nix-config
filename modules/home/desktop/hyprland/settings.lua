@@ -90,9 +90,10 @@ hl.config({
     },
   },
   input = {
-    -- Click to focus, as in COSMIC with "Focus follows cursor" off: moving the
-    -- pointer over a window does not take keyboard focus from another
-    follow_mouse = 0,
+    -- Keyboard focus follows the pointer onto whichever window it is over, as
+    -- in COSMIC with "Focus follows cursor" on. Hyprland's default, set here
+    -- to record the choice.
+    follow_mouse = 1,
     -- Mouse speed set in COSMIC (libinput acceleration speed, -1 to 1, with
     -- the default adaptive profile), so pointers move the same in both sessions
     sensitivity = -0.6,
