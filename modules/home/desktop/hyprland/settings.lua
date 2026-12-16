@@ -116,6 +116,17 @@ hl.config({
   },
 })
 
+-- Frosted glass on Noctalia's bar, panels, and OSDs, as in COSMIC. Noctalia
+-- asks for blur through ext-background-effect, which Hyprland doesn't
+-- support, so its surfaces are blurred by namespace instead. ignore_alpha
+-- keeps the blur off fully transparent edges such as rounded corners.
+hl.layer_rule({
+  match = { namespace = "^noctalia-(bar|panel|attached-panel|osd)" },
+  blur = true,
+  blur_popups = true,
+  ignore_alpha = 0.3,
+})
+
 -- COSMIC's mouse speed doesn't apply to the touchpad, which keeps libinput's
 -- default; input.sensitivity above would otherwise slow it down too
 hl.device({

@@ -29,7 +29,7 @@ The maximize and minimize buttons stay; Hyprland windows have no title bars, but
 Under **Settings → Desktop → Appearance**:
 
 - **Gaps around tiled windows:** 10, close to Hyprland's 10px outer and 5px inner gaps.
-- **Frosted glass:** leave it on. Hyprland's blur is on too, but nothing in that session is translucent (no window opacity, no layer rules for Noctalia), so nothing is blurred there yet; see [#42](https://github.com/aglorei/aglorei-nix-config/issues/42).
+- **Frosted glass:** leave it on. In Hyprland, the Noctalia bar and panels are translucent and blurred by a layer rule in [`settings.lua`](../../modules/home/desktop/hyprland/settings.lua).
 
 ## 5. Wallpaper
 
