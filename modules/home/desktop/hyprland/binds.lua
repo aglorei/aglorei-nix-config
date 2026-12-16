@@ -146,6 +146,10 @@ hl.bind("SUPER + SUPER_L", noctalia("panel-toggle launcher"), { release = true }
 bind("slash", noctalia("panel-toggle launcher"))
 bind("A", noctalia("panel-toggle launcher"))
 
+-- Control centre, otherwise opened from the mouse icon at the left of the
+-- bar. COSMIC has no counterpart, so Super+C is a Hyprland-only bind.
+bind("C", noctalia("panel-toggle control-center"))
+
 -- Applications and session
 bind("T", app(terminal))
 bind("B", app("zen-beta"))

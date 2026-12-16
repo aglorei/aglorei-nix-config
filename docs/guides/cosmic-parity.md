@@ -20,7 +20,7 @@ Under **Settings → Applications → Legacy applications**, set **Scaling of X1
 
 Under **Settings → Desktop → Window management**:
 
-Leave **Focus follows cursor** and **Cursor follows focus** off (the defaults). Hyprland is click to focus too (`input.follow_mouse = 0`), and doesn't move the pointer when focus changes from the keyboard (`cursor.no_warps = true`).
+Turn **Focus follows cursor** on; Hyprland focuses the window under the pointer (`input.follow_mouse = 1`). Leave **Cursor follows focus** off (the default); Hyprland doesn't move the pointer when focus changes from the keyboard (`cursor.no_warps = true`).
 
 The maximize and minimize buttons stay; Hyprland windows have no title bars, but COSMIC's are useful.
 
@@ -29,7 +29,7 @@ The maximize and minimize buttons stay; Hyprland windows have no title bars, but
 Under **Settings → Desktop → Appearance**:
 
 - **Gaps around tiled windows:** 10, close to Hyprland's 10px outer and 5px inner gaps.
-- **Frosted glass:** leave it on. Hyprland's blur is on too, but nothing in that session is translucent (no window opacity, no layer rules for Noctalia), so nothing is blurred there yet; see [#42](https://github.com/aglorei/aglorei-nix-config/issues/42).
+- **Frosted glass:** leave it on. In Hyprland, the Noctalia bar and panels are translucent and blurred by a layer rule in [`settings.lua`](../../modules/home/desktop/hyprland/settings.lua).
 
 ## 5. Wallpaper
 
@@ -71,14 +71,14 @@ COSMIC has no separate lock timeout. Check whether the session locks when the sc
 
 ## What doesn't carry over
 
-- Noctalia's control centre and audio visualizer have no COSMIC equivalent; COSMIC spreads quick settings across its panel applets.
+- Noctalia's control centre (`Super+C` in Hyprland) and audio visualizer have no COSMIC equivalent; COSMIC spreads quick settings across its panel applets.
 - COSMIC shows notifications at the top centre, not the top right, and has no setting for it.
 - `Shift+Print` takes a full-screen screenshot in Hyprland; in COSMIC, `Print` opens the screenshot tool, which has a full-screen option.
 
 ## Verify
 
 - `Super`, `Super+/`, `Super+A`, `Super+R`, `Super+S`, `Super+Tab`, and `Super+Shift` with a direction act as they do in Hyprland.
-- Moving the pointer over another window doesn't focus it; clicking does.
+- Moving the pointer over another window focuses it, and moving focus with the keyboard leaves the pointer where it is.
 - Zoom's text is as crisp as Ghostty's.
-- `cat ~/.config/cosmic/com.system76.CosmicComp/v1/focus_follows_cursor` prints `false`.
+- `cat ~/.config/cosmic/com.system76.CosmicComp/v1/focus_follows_cursor` prints `true`.
 - Settings survive a reboot.

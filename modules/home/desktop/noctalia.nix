@@ -90,6 +90,9 @@ in {
         radius = 12;
         concave_edge_corners = false;
         shadow = false;
+        # Translucent, so Hyprland's layer rule (hyprland/settings.lua) can
+        # frost it like COSMIC's panel
+        background_opacity = 0.85;
         # Related widgets share a capsule, and the wider bar spacing separates
         # one capsule from the next
         widget_spacing = 16;
@@ -205,6 +208,11 @@ in {
 
       # App grid, so Super+A reads more like COSMIC's app library
       shell.launcher.app_grid = true;
+
+      # Translucent panels (solid | soft | glass), frosted by Hyprland like
+      # COSMIC's applets and launcher; see the layer rule in
+      # hyprland/settings.lua
+      shell.transparency_mode = "glass";
 
       notification.position = "top_right";
 

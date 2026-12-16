@@ -90,9 +90,10 @@ hl.config({
     },
   },
   input = {
-    -- Click to focus, as in COSMIC with "Focus follows cursor" off: moving the
-    -- pointer over a window does not take keyboard focus from another
-    follow_mouse = 0,
+    -- Keyboard focus follows the pointer onto whichever window it is over, as
+    -- in COSMIC with "Focus follows cursor" on. Hyprland's default, set here
+    -- to record the choice.
+    follow_mouse = 1,
     -- Mouse speed set in COSMIC (libinput acceleration speed, -1 to 1, with
     -- the default adaptive profile), so pointers move the same in both sessions
     sensitivity = -0.6,
@@ -114,6 +115,17 @@ hl.config({
     -- being upscaled and blurry on the fractionally scaled displays
     force_zero_scaling = true,
   },
+})
+
+-- Frosted glass on Noctalia's bar, panels, and OSDs, as in COSMIC. Noctalia
+-- asks for blur through ext-background-effect, which Hyprland doesn't
+-- support, so its surfaces are blurred by namespace instead. ignore_alpha
+-- keeps the blur off fully transparent edges such as rounded corners.
+hl.layer_rule({
+  match = { namespace = "^noctalia-(bar|panel|attached-panel|osd)" },
+  blur = true,
+  blur_popups = true,
+  ignore_alpha = 0.3,
 })
 
 -- COSMIC's mouse speed doesn't apply to the touchpad, which keeps libinput's
