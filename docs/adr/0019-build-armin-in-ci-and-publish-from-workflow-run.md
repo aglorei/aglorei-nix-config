@@ -18,7 +18,7 @@ Releases should also carry build outputs: the installer ISO and a record of whic
 
 **[`release.yml`](../../.github/workflows/release.yml) runs on `workflow_run`** when `build` completes, instead of on `push`. GitHub always runs the default branch's copy of a `workflow_run` workflow, so a pull request can't change what runs with write permissions. Every job is gated on a successful run of a `push` event, from `main`, in this repository. The `branches` filter alone matches by name, so a fork's own `main` would otherwise pass. The workflow runs release-please as before, then a `publish` job.
 
-**`publish` is keyed on the commit, not on release-please's `release_created` output.** It looks for a release whose tag points at the commit the triggering build ran on. If that release lacks `armin-<tag>-closure.txt`, it downloads the artifact from that build run and uploads it. Running it twice is harmless, and back-to-back pushes can't attach one commit's files to another commit's release.
+**`publish` is keyed on the commit, not on release-please's `release_created` output.** It looks for a release whose tag points at the commit the triggering build ran on. If that release lacks `armin-closure-<version>.txt`, it downloads the artifact from that build run and uploads it. Asset names follow the common `<name>-<version>[-<platform>].<ext>` pattern, with the version taken from the tag minus its `v` (`armin-closure-1.1.0.txt`). Running it twice is harmless, and back-to-back pushes can't attach one commit's files to another commit's release.
 
 ## Alternatives considered
 
@@ -32,5 +32,5 @@ Releases should also carry build outputs: the installer ISO and a record of whic
 - Every Dependabot pull request gets a real build, and `nix-build-armin` can become a required status check. Renaming the job then means updating the ruleset.
 - release-please only runs after a green build of `main`. A broken `main` holds back release pull request updates and releases until it's fixed. That's intended, but it's a change from ADR 0017.
 - Changes to `release.yml` only take effect once merged, so they can't be tried on a pull request. Test with a throwaway release only when necessary.
-- Each release gets an `armin-<tag>-closure.txt` asset, which is the baseline for comparing packages between releases. v1.0.0, released before this, has none.
+- Each release gets an `armin-closure-<version>.txt` asset, which is the baseline for comparing packages between releases. v1.0.0, released before this, has none.
 - A build of `main` takes much longer than the evaluation it replaces, so the release pull request updates minutes after a merge rather than seconds.

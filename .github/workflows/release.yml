@@ -77,7 +77,8 @@ jobs:
         env:
           TAG: ${{ steps.release.outputs.tag }}
         run: |
-          manifest="armin-${TAG}-closure.txt"
+          # <name>-<version>[-<platform>], version without the tag's "v"
+          manifest="armin-closure-${TAG#v}.txt"
           assets=$(gh release view "${TAG}" --json assets --jq '.assets[].name')
           if grep --quiet --line-regexp --fixed-strings \
             "${manifest}" <<< "${assets}"; then
