@@ -14,7 +14,7 @@ Releases should also carry build outputs: the installer ISO and a record of whic
 
 ## Decision
 
-**[`build.yml`](../../.github/workflows/build.yml) builds `.#nixosConfigurations.armin.config.system.build.toplevel`** in a `nix-build-armin` job on pull requests, pushes to `main`, and the weekly schedule. It writes the closure manifest (`nix path-info --recursive`, store hashes stripped, sorted) and uploads it as the `armin-closure` artifact for seven days. `build.yml` is read-only on every trigger.
+**[`build.yml`](../../.github/workflows/build.yml) builds `.#nixosConfigurations.armin.config.system.build.toplevel`** in a `nix-build-armin` job on pull requests, pushes to `main`, and the weekly schedule, once `nix-flake-check` has passed. A newer push to a pull request cancels that pull request's older run; pushes to `main` are never cancelled. The job writes the closure manifest (`nix path-info --recursive`, store hashes stripped, sorted) and uploads it as the `armin-closure` artifact for seven days. `build.yml` is read-only on every trigger.
 
 **[`release.yml`](../../.github/workflows/release.yml) runs on `workflow_run`** when `build` completes, instead of on `push`. GitHub always runs the default branch's copy of a `workflow_run` workflow, so a pull request can't change what runs with write permissions. Every job is gated on a successful run of a `push` event, from `main`, in this repository. The `branches` filter alone matches by name, so a fork's own `main` would otherwise pass. The workflow runs release-please as before, then a `publish` job.
 
@@ -25,7 +25,7 @@ Releases should also carry build outputs: the installer ISO and a record of whic
 - **release-please, build, and publish all in one `build.yml`:** fewer files, and fork pull requests already get a read-only token and no secrets, so it would have been secure. But write-capable jobs would sit in a file that pull requests run from their own copy. Getting one `if:` wrong would expose them, and `workflow_run` rules that out by construction.
 - **Building again in `release.yml` on `push`, with a reusable workflow shared with `build.yml`:** the same files in one run without a handoff, but a third workflow file, and `release.yml` would keep its write permissions in a workflow triggered by `push`.
 - **Publishing on `release_created`:** that output is true in only one run. If that run's build artifacts were from a different commit, or the run failed partway, nothing would retry.
-- **Freeing runner disk up front:** not added until a build shows it's needed. If it is, the fix and the measured numbers go in `build.yml`.
+- **Freeing runner disk up front:** not needed. GitHub documents 14 GB of disk, but the first build (December 2026) started with 87 GB free on a 145 GB root filesystem, used about 28 GB, and took about 10 minutes.
 
 ## Consequences
 
