@@ -9,7 +9,7 @@ The version comes from commit types: a breaking change bumps the major version, 
 
 ## How this repo uses it
 
-[`.github/workflows/release.yml`](../../.github/workflows/release.yml) runs it on every push to `main`, using [`release-please-config.json`](../../release-please-config.json). The `simple` release type only maintains [`CHANGELOG.md`](../../CHANGELOG.md) and the version in [`.release-please-manifest.json`](../../.release-please-manifest.json); there's no package to publish.
+[`.github/workflows/release.yml`](../../.github/workflows/release.yml) runs it after every successful build of a push to `main` ([ADR 0019](../adr/0019-build-armin-in-ci-and-publish-from-workflow-run.md)), using [`release-please-config.json`](../../release-please-config.json). The `simple` release type only maintains [`CHANGELOG.md`](../../CHANGELOG.md) and the version in [`.release-please-manifest.json`](../../.release-please-manifest.json); there's no package to publish.
 
 | Commit type | In the changelog |
 | --- | --- |

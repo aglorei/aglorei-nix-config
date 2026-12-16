@@ -23,5 +23,6 @@ An ADR captures one decision: the situation that forced it, what was chosen, wha
 | [0016](0016-hyprland-config-in-lua.md) | Hyprland configuration in Lua, loaded through home-manager | Accepted |
 | [0017](0017-release-please-and-dependabot-flake-updates.md) | Changelog from release-please, flake input updates from Dependabot | Accepted |
 | [0018](0018-power-and-idle-policy.md) | Idle suspend at 15 minutes; lid and idle suspend then hibernate after 2h | Accepted |
+| [0019](0019-build-armin-in-ci-and-publish-from-workflow-run.md) | Build armin in CI; publish release assets from a `workflow_run` handoff | Accepted |
 
 New ADRs copy [`template.md`](template.md) and take the next number. Accepted ADRs are not rewritten; a changed decision gets a new ADR marked "Supersedes NNNN", and the old one's status changes to "Superseded by NNNN".
