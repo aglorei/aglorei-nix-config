@@ -91,6 +91,7 @@ jobs:
             if ! grep --quiet --line-regexp --fixed-strings \
               "${name}" <<< "${assets}"; then
               missing=true
+              break
             fi
           done
           if [ "${missing}" = false ]; then

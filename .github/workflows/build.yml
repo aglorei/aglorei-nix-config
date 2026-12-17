@@ -61,7 +61,6 @@ jobs:
   # closure manifest (one name-version per line) is what release.yml attaches
   # to each release; see docs/adr/0019-*.md
   nix-build-armin:
-    # A configuration that doesn't evaluate can't build
     needs: nix-flake-check
     runs-on: ubuntu-latest
     timeout-minutes: 90
