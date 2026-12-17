@@ -39,6 +39,8 @@ release-please keeps a pull request titled `chore(main): release <version>` open
 
 release-please runs only after `build` succeeds on a push to `main` ([ADR 0019](../adr/0019-build-armin-in-ci-and-publish-from-workflow-run.md)), so the release pull request updates a while after each merge, and not at all while `main` is broken.
 
+After each build of `main`, a comment on the release pull request summarizes what matters in the package changes since the last release, with the full package table collapsed below it ([ADR 0021](../adr/0021-copilot-release-summaries.md)). Copilot writes the summary from upstream release notes, so read it as a draft. Check the linked notes for anything that needs action before merging.
+
 GitHub holds `build` runs on release-please's pull requests until someone approves them. Approve the latest one (**Approve and run** on the pull request, or from the command line), wait for it to pass, then approve and merge the pull request:
 
 ```sh
@@ -49,4 +51,4 @@ gh pr review <number> --approve
 gh pr merge <number> --squash
 ```
 
-Merging tags the commit, publishes a GitHub release, and updates `CHANGELOG.md`. Once `build` finishes on that commit, `release.yml` attaches `armin-closure-<version>.txt` (for example, `armin-closure-1.1.0.txt`), the list of every package in that release, and `armin-installer-<version>-x86_64-linux.iso` with its `.sha256` ([rescue guide](rescue-with-installer-iso.md)).
+Merging tags the commit, publishes a GitHub release, and updates `CHANGELOG.md`. Once `build` finishes on that commit, `release.yml` attaches `armin-closure-<version>.txt` (for example, `armin-closure-1.1.0.txt`), the list of every package in that release, and `armin-installer-<version>-x86_64-linux.iso` with its `.sha256` ([rescue guide](rescue-with-installer-iso.md)). It also appends the summary comment to the release notes.
