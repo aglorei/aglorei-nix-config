@@ -1,6 +1,16 @@
 <!-- markdownlint-disable MD013 -->
 # Changelog
 
+## [1.1.0](https://github.com/aglorei/aglorei-nix-config/compare/v1.0.0...v1.1.0) (2026-12-17)
+
+
+### Features
+
+* Attach an installer and rescue ISO to each release ([#56](https://github.com/aglorei/aglorei-nix-config/issues/56)) ([0eaab83](https://github.com/aglorei/aglorei-nix-config/commit/0eaab83c2eb549b3c866ac3bc2dd10e196076421))
+* Frost the Noctalia bar and panels ([#53](https://github.com/aglorei/aglorei-nix-config/issues/53)) ([5302a38](https://github.com/aglorei/aglorei-nix-config/commit/5302a388edb8431ff7bfca6f666434e9299b456f))
+* Summarize each release's package changes with Copilot ([#60](https://github.com/aglorei/aglorei-nix-config/issues/60)) ([9cb206d](https://github.com/aglorei/aglorei-nix-config/commit/9cb206dbd7b6a0b57b525c453fa875a9f60d8b3d))
+* Suspend then hibernate on lid close and idle ([#51](https://github.com/aglorei/aglorei-nix-config/issues/51)) ([83b718b](https://github.com/aglorei/aglorei-nix-config/commit/83b718b6677b48ac576397e11749ffdef4fbf02e)), refs [#41](https://github.com/aglorei/aglorei-nix-config/issues/41)
+
 ## 1.0.0 (2026-12-14)
 
 
