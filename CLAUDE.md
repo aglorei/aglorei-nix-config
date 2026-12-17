@@ -10,6 +10,7 @@ git add --all   # flakes only see tracked files
 nix flake check
 nix eval --raw '.#homeConfigurations."aglorei@macbookpro".activationPackage.drvPath'
 nix eval --raw '.#homeConfigurations.portable.activationPackage.drvPath'
+nix eval --raw '.#nixosConfigurations.armin-installer.config.system.build.isoImage.drvPath'
 nix run nixpkgs#yamllint -- --format github --strict .
 ```
 

@@ -1,9 +1,9 @@
 <!-- markdownlint-disable MD013 -->
 # Install NixOS on armin
 
-Installs NixOS 26.11 from this flake onto an **empty** drive. The graphical installer USB is used only as a live environment (for Wi-Fi and a browser); its Calamares installer is not used ([ADR 0004](../adr/0004-encrypted-btrfs-disk-layout-with-disko.md)).
+Installs NixOS 26.11 from this flake onto an **empty** drive. The quickest path is the installer ISO attached to each release, which runs the partition and install steps with one command ([ADR 0020](../adr/0020-installer-iso-per-release.md)). The manual path uses the stock graphical installer USB only as a live environment (for Wi-Fi and a browser); its Calamares installer is not used ([ADR 0004](../adr/0004-encrypted-btrfs-disk-layout-with-disko.md)).
 
-> **Warning:** step 3 of [Partition and install](#2-partition-and-install) erases `/dev/nvme0n1` completely.
+> **Warning:** `install-armin`, and step 3 of the manual path, erase `/dev/nvme0n1` completely.
 
 ## 1. Firmware settings
 
@@ -15,6 +15,22 @@ Installs NixOS 26.11 from this flake onto an **empty** drive. The graphical inst
 If Framework has published a newer BIOS for this board, consider updating first (see [firmware updates](firmware-updates.md)).
 
 ## 2. Partition and install
+
+### From the release ISO
+
+1. Download `armin-installer-<version>-x86_64-linux.iso` and its `.sha256` from the [latest release](https://github.com/aglorei/aglorei-nix-config/releases/latest). Verify the download with `sha256sum --check armin-installer-<version>-x86_64-linux.iso.sha256`, then write it to a USB drive.
+2. Insert the USB, power on, tap **F12**, and choose the USB. It boots to a console.
+3. Connect to Wi-Fi with `nmtui`, then run:
+
+   ```sh
+   sudo install-armin
+   ```
+
+   It shows the disks, then asks disko's confirmation before erasing `/dev/nvme0n1`, the **LUKS passphrase** (typed at every boot), and the login password. Then it installs the system from the release's commit, which takes a while. The script does steps 3 to 7 of the manual path below for you.
+
+4. `reboot` and remove the USB, then continue with [First boot](#3-first-boot).
+
+### From the stock NixOS USB
 
 1. Insert the NixOS 26.11 graphical USB, power on, tap **F12**, and choose the USB. Close the installer window when it opens.
 

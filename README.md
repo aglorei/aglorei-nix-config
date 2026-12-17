@@ -36,6 +36,7 @@ nix flake update
 | [`home/aglorei/`](home/aglorei) | Home entry points for my own machines (one file per host) and their shared settings (`global.nix`) |
 | [`home/portable.nix`](home/portable.nix) | Home entry point for any other machine; the user comes from the environment |
 | [`hosts/armin/`](hosts/armin/README.md) | Everything specific to the Framework: disk layout, persisted state, hardware |
+| [`hosts/armin-installer/`](hosts/armin-installer/README.md) | Live ISO for installing or repairing armin, attached to each release |
 | [`modules/home/`](modules/home/README.md) | Reusable home-manager (user-level) modules, split into portable `dev/` and Linux-only `desktop/` |
 | [`modules/nixos/`](modules/nixos/README.md) | Reusable NixOS (system-level) modules |
 | [`overlays/`](overlays/default.nix) | Exposes `pkgs.unstable.<name>` for packages newer than the stable channel |

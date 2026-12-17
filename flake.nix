@@ -56,6 +56,13 @@
         specialArgs = {inherit inputs outputs;};
         modules = [./hosts/armin];
       };
+
+      # Installer and rescue ISO, attached to each release; see
+      # docs/adr/0020-installer-iso-per-release.md
+      armin-installer = nixpkgs.lib.nixosSystem {
+        specialArgs = {inherit inputs outputs;};
+        modules = [./hosts/armin-installer];
+      };
     };
 
     # Standalone home-manager: macOS has no NixOS underneath to host it
