@@ -1,5 +1,8 @@
 ---
 name: release
+# Named after the build run that triggered it (the commit or pull request
+# title), instead of the workflow name
+run-name: ${{ github.event.workflow_run.display_title }}
 
 # Runs after build finishes, always from main's copy of this file, so a pull
 # request can't change what runs with write permissions. build stays
