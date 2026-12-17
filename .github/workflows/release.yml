@@ -46,6 +46,245 @@ jobs:
       # see docs/adr/0017-release-please-and-dependabot-flake-updates.md
       - uses: googleapis/release-please-action@v5
 
+  # The next three jobs keep a "what matters" summary of package changes on
+  # the open release pull request (#45); publish copies it into the release
+  # notes. See docs/adr/0021-copilot-release-summaries.md
+  #
+  # Diffs this build's closure manifest against the latest release's. Looks
+  # the pull request up by label rather than using release-please's output,
+  # which is empty when a push leaves the pull request's text unchanged.
+  package-diff:
+    needs: release-please
+    runs-on: ubuntu-latest
+
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+
+    env:
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+
+    outputs:
+      baseline: ${{ steps.diff.outputs.baseline }}
+      count: ${{ steps.diff.outputs.count }}
+      marker: ${{ steps.diff.outputs.marker }}
+      pr: ${{ steps.diff.outputs.pr }}
+
+    steps:
+      - id: diff
+        run: |
+          pr=$(gh pr list --state open --label 'autorelease: pending' \
+            --json number --jq '.[0].number // empty')
+          if [ -z "${pr}" ]; then
+            echo "No open release pull request"
+            exit 0
+          fi
+
+          baseline=$(gh release view --json tagName --jq .tagName)
+          if ! gh release download "${baseline}" \
+            --pattern 'armin-closure-*.txt' --output old.txt; then
+            echo "::notice::${baseline} has no closure manifest to diff"
+            exit 0
+          fi
+          gh run download "${RUN_ID}" --name armin-closure
+
+          # One row per package whose set of versions changed. The version
+          # starts at the first "-" followed by a digit, as in
+          # builtins.parseDrvName; unversioned paths are generated files.
+          awk '
+            function add(versions, line,   at, name, version) {
+              at = match(line, /-[0-9]/)
+              if (!at) return
+              name = substr(line, 1, at - 1)
+              version = substr(line, at + 1)
+              sub(/-(bin|debug|dev|doc|info|lib|man|modules|out)$/, "",
+                version)
+              if ((name, version) in seen) return
+              seen[name, version] = 1
+              versions[name] = (name in versions ? versions[name] ", " : "") \
+                version
+            }
+            FNR == NR { add(old, $0); next }
+            FNR == 1 { delete seen }
+            { add(new, $0) }
+            END {
+              for (n in old) if (old[n] != new[n])
+                printf "| %s | %s | %s |\n", n, old[n], new[n]
+              for (n in new) if (!(n in old))
+                printf "| %s | | %s |\n", n, new[n]
+            }
+          ' old.txt armin-closure.txt | sort > rows.md
+          {
+            echo "| Package | ${baseline} | This build |"
+            echo "| --- | --- | --- |"
+            cat rows.md
+          } > package-diff.md
+          cat package-diff.md >> "$GITHUB_STEP_SUMMARY"
+
+          # Same diff as the existing comment: nothing to redo
+          hash=$(sha256sum package-diff.md | cut --delimiter ' ' --fields 1)
+          marker="<!-- release-summary diff=${hash} -->"
+          if gh api --paginate "repos/${GH_REPO}/issues/${pr}/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]")
+              | .body' | grep --quiet --fixed-strings "${marker}"; then
+            echo "Release pull request #${pr} already has this summary"
+            exit 0
+          fi
+
+          {
+            echo "baseline=${baseline}"
+            echo "count=$(wc --lines < rows.md)"
+            echo "marker=${marker}"
+            echo "pr=${pr}"
+          } >> "$GITHUB_OUTPUT"
+
+      - if: steps.diff.outputs.marker
+        uses: actions/upload-artifact@v7
+        with:
+          name: package-diff
+          path: package-diff.md
+          retention-days: 7
+
+  # Copilot reads upstream release notes, so treat its output as untrusted:
+  # this job's token can only read the repository and make Copilot
+  # requests, and Copilot may only read files and fetch URLs
+  summarize:
+    needs: package-diff
+    if: needs.package-diff.outputs.marker
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      copilot-requests: write
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: package-diff
+
+      - uses: actions/setup-node@v7
+
+      - run: npm install --global @github/copilot
+
+      - env:
+          BASELINE: ${{ needs.package-diff.outputs.baseline }}
+          COUNT: ${{ needs.package-diff.outputs.count }}
+          # A fine-grained PAT with only "Copilot Requests", if this
+          # repository's GITHUB_TOKEN can't bill Copilot; see the ADR
+          COPILOT_GITHUB_TOKEN: >-
+            ${{ secrets.COPILOT_GITHUB_TOKEN || github.token }}
+          PROMPT: |
+            This repository is the NixOS configuration of one laptop,
+            "armin". The working directory is checked out at the commit
+            about to be released.
+
+            package-diff.md lists every package in armin's system closure
+            whose versions changed since the last release. An empty old
+            column means the package was added; an empty new column means
+            it was removed.
+
+            Write a short Markdown summary of what matters to the person who
+            uses this laptop:
+            - breaking changes, removed options, or config migrations,
+              especially for packages and options this repository
+              configures (search it);
+            - notable new features in applications they use directly;
+            - security fixes worth knowing about.
+            Check claims against each project's upstream release notes or
+            changelog, and link them. Skip libraries and routine bumps
+            that need no action.
+
+            Rules: about 300 words at most; "###" headings or bullets only,
+            never "#" or "##"; no preamble or closing remarks; never
+            @-mention anyone; if nothing matters, say so in one sentence.
+        run: |
+          if [ "${COUNT}" = 0 ]; then
+            echo "No package in armin changed version since ${BASELINE}." \
+              > summary.md
+          else
+            copilot --prompt "${PROMPT}" -s --no-ask-user \
+              --allow-tool=read --allow-tool=url --allow-all-urls \
+              > summary.md
+          fi
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: summary
+          path: summary.md
+          retention-days: 7
+
+  # Edits the summary comment on the release pull request, or creates it
+  comment:
+    needs:
+      - package-diff
+      - summarize
+    runs-on: ubuntu-latest
+
+    permissions:
+      pull-requests: write
+
+    env:
+      BASELINE: ${{ needs.package-diff.outputs.baseline }}
+      COUNT: ${{ needs.package-diff.outputs.count }}
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      MARKER: ${{ needs.package-diff.outputs.marker }}
+      PR: ${{ needs.package-diff.outputs.pr }}
+      RUN_URL: >-
+        ${{ github.server_url }}/${{ github.repository
+        }}/actions/runs/${{ github.run_id }}
+
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+
+      - run: |
+          {
+            echo "${MARKER}"
+            echo "## What matters in this release"
+            echo
+            # Backticks stop a stray @handle from notifying anyone
+            sed --regexp-extended \
+              's/(^|[^[:alnum:]`])@([[:alnum:]-]+)/\1`@\2`/g' \
+              artifacts/summary/summary.md
+            echo
+            echo "<details>"
+            echo "<summary>Package changes since ${BASELINE} (${COUNT})"
+            echo "</summary>"
+            echo
+            cat artifacts/package-diff/package-diff.md
+            echo
+            echo "</details>"
+          } > body.md
+
+          # Comments are capped at 65,536 characters; the run's summary
+          # keeps the full table
+          if [ "$(wc --bytes < body.md)" -gt 60000 ]; then
+            sed --in-place '/^<details>$/,$d' body.md
+            echo "[All ${COUNT} package changes](${RUN_URL})" >> body.md
+          fi
+
+          id=$(gh api --paginate "repos/${GH_REPO}/issues/${PR}/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]")
+              | select(.body | startswith("<!-- release-summary"))
+              | .id' | head --lines 1)
+          if [ -n "${id}" ]; then
+            gh api --method PATCH "repos/${GH_REPO}/issues/comments/${id}" \
+              --field body=@body.md > /dev/null
+          else
+            gh pr comment "${PR}" --body-file body.md
+          fi
+
   # Attaches build's artifacts to the release whose tag points at the commit
   # that build ran on. Keyed on the tag rather than release-please's
   # release_created output, so it is idempotent and a run for a different
@@ -57,6 +296,7 @@ jobs:
     permissions:
       actions: read
       contents: write
+      pull-requests: read
 
     env:
       GH_REPO: ${{ github.repository }}
@@ -109,3 +349,31 @@ jobs:
           # --clobber replaces anything a failed earlier attempt left behind
           gh release upload "${TAG}" --clobber \
             "${manifest}" "${iso}" "${iso}.sha256"
+
+      # Copies the release pull request's summary comment into the release
+      # notes, once; the comment's marker line stays as the record of it
+      - if: steps.release.outputs.tag
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          gh release view "${TAG}" --json body --jq .body > notes.md
+          if grep --quiet '^<!-- release-summary' notes.md; then
+            echo "${TAG} already has the summary"
+            exit 0
+          fi
+
+          pr=$(gh api "repos/${GH_REPO}/commits/${SHA}/pulls" \
+            --jq '.[0].number // empty')
+          if [ -n "${pr}" ]; then
+            gh api --paginate "repos/${GH_REPO}/issues/${pr}/comments" \
+              --jq '.[] | select(.user.login == "github-actions[bot]")
+                | select(.body | startswith("<!-- release-summary"))
+                | .body' > summary.md
+          fi
+          if [ ! -s summary.md ]; then
+            echo "No summary comment on the release pull request"
+            exit 0
+          fi
+
+          { echo; cat summary.md; } >> notes.md
+          gh release edit "${TAG}" --notes-file notes.md
