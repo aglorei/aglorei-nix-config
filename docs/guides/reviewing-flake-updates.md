@@ -49,4 +49,4 @@ gh pr review <number> --approve
 gh pr merge <number> --squash
 ```
 
-Merging tags the commit, publishes a GitHub release, and updates `CHANGELOG.md`. Once `build` finishes on that commit, `release.yml` attaches `armin-closure-<version>.txt` (for example, `armin-closure-1.1.0.txt`), the list of every package in that release.
+Merging tags the commit, publishes a GitHub release, and updates `CHANGELOG.md`. Once `build` finishes on that commit, `release.yml` attaches `armin-closure-<version>.txt` (for example, `armin-closure-1.1.0.txt`), the list of every package in that release, and `armin-installer-<version>-x86_64-linux.iso` with its `.sha256` ([rescue guide](rescue-with-installer-iso.md)).

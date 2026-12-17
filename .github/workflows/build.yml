@@ -87,3 +87,32 @@ jobs:
           name: armin-closure
           path: armin-closure.txt
           retention-days: 7
+
+  # Builds the installer and rescue ISO on every trigger, so an update that
+  # breaks it fails before merge. Only pushes to main upload it: those are the
+  # only runs release.yml publishes, and each copy is ~1.5 GB.
+  # See docs/adr/0020-installer-iso-per-release.md
+  nix-build-armin-installer:
+    needs: nix-flake-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: DeterminateSystems/nix-installer-action@v23
+
+      - id: build
+        run: >-
+          echo "iso=$(nix build --no-link --print-out-paths
+          '.#nixosConfigurations.armin-installer.config.system.build.isoImage')"
+          >> "$GITHUB_OUTPUT"
+
+      - if: github.event_name == 'push'
+        uses: actions/upload-artifact@v7
+        with:
+          name: armin-installer
+          path: ${{ steps.build.outputs.iso }}/iso/*.iso
+          retention-days: 7
+          # The ISO is already compressed (squashfs, zstd)
+          compression-level: 0
