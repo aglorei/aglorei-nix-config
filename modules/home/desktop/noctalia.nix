@@ -77,13 +77,19 @@ in {
         radius = 12;
         concave_edge_corners = false;
         shadow = false;
-        # Frosted by the layer rule in hyprland/settings.lua
-        background_opacity = 0.85;
+        # No strip behind the widgets: each widget or group is its own pill
+        background_opacity = 0.0;
+        capsule = true;
+        capsule_thickness = 1.0;
+        # Frosted by the layer rule in hyprland/settings.lua; matches the
+        # opacity in the capsule helper below
+        capsule_opacity = 0.85;
         widget_spacing = 16;
         capsule_group = let
           capsule = id: members: {
             inherit id members;
             fill = "surface_container";
+            opacity = 0.85;
             padding = 10.0;
             radius = 8.0;
             widget_spacing = 10;
@@ -93,7 +99,7 @@ in {
           (capsule "connectivity" ["network" "bluetooth"])
           (capsule "levels" ["volume" "brightness"])
           (capsule "system" ["battery" "cpu" "ram" "temp"])
-          (capsule "time" ["notifications" "weather" "date" "clock"])
+          (capsule "time" ["weather" "date" "clock"])
         ];
         start = [
           "control-center"
@@ -104,14 +110,16 @@ in {
           "media"
           "visualizer"
         ];
-        center = ["workspaces"];
+        center = [
+          "workspaces"
+          "notifications"
+        ];
         end = [
           "tray"
           "network"
           "bluetooth"
           "volume"
           "brightness"
-          "notifications"
           "weather"
           "date"
           "clock"
@@ -142,7 +150,7 @@ in {
         };
         workspaces = {
           type = "workspaces";
-          show_labels = false;
+          show_labels = true;
           focused_color = noir.orange;
           occupied_color = noir.fg;
           empty_color = noir.lines;
@@ -221,7 +229,7 @@ in {
 
       wallpaper = {
         directory = "${./assets/wallpapers}";
-        default.path = "${./assets/wallpapers/noir-motoko-kusanagi.webp}";
+        default.path = "${./assets/wallpapers/noir-abstract-isometric.webp}";
       };
 
       # Keeps a place name out of this public repository
