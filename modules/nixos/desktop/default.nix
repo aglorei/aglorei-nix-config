@@ -6,7 +6,7 @@
     ./hyprland.nix
   ];
 
-  # D-Bus prompter used by pinentry-gnome3 (gpg); it links against gcr 3
+  # pinentry-gnome3 (gpg) prompts through gcr 3's D-Bus service
   services.dbus.packages = [pkgs.gcr_3];
 
   # Run Electron apps (Discord, Slack, Signal) as native Wayland clients;

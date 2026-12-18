@@ -12,7 +12,7 @@
   extStyles = style: exts: map (ext: "*.${ext}=${style}") exts;
 
   # File colors for GNU ls, tree, fd, and the zsh completion menu, after
-  # cosmic-noir-theme's zsh/noir.zsh; orphaned links use red (ADR 0013)
+  # cosmic-noir-theme's zsh/noir.zsh
   lsColors = lib.concatStringsSep ":" (
     [
       "di=1;${fg noir.greysage}"
@@ -138,31 +138,27 @@ in {
   programs.zsh = {
     enable = true;
     shellAliases = {
-      # list: `-G` means color on BSD ls (macOS) but "hide group" on GNU ls
+      # `-G` means color on BSD ls (macOS) but "hide group" on GNU ls
       ls =
         if pkgs.stdenv.hostPlatform.isDarwin
         then "ls -G"
         else "ls --color=auto";
       ll = "ls -alhHF";
 
-      # grep
       egrep = "egrep --color";
       fgrep = "fgrep --color";
       grep = "grep --color";
 
-      # file utils
       rm = "rm -i";
       mv = "mv -i";
       cp = "cp -i";
       ln = "ln -i";
 
-      # tmux
       hack = "tmux a -t hack || tmux new -s hack";
     };
     syntaxHighlighting = {
       enable = true;
-      # Noir, after cosmic-noir-theme's zsh/noir.zsh: orange for commands,
-      # sage for strings; unknown commands use red (ADR 0013)
+      # After cosmic-noir-theme's zsh/noir.zsh
       styles = {
         command = "fg=${noir.orange}";
         builtin = "fg=${noir.orange}";
@@ -197,14 +193,12 @@ in {
     };
   };
 
-  # Key bindings (Ctrl-R history, Ctrl-T files, Alt-C cd) and `**` completion;
-  # replaces oh-my-zsh's fzf plugin, which loaded the same bindings
+  # Replaces oh-my-zsh's fzf plugin, which loaded the same bindings
   programs.fzf = {
     enable = true;
     enableZshIntegration = true;
   };
 
-  # Frecency directory jumping: `z <query>`, or `zi` to pick with fzf
   programs.zoxide = {
     enable = true;
     enableZshIntegration = true;

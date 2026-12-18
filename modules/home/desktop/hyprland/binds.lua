@@ -1,7 +1,5 @@
 -- Keybinds mirror COSMIC's defaults (data/keybindings.ron in pop-os/cosmic-comp)
--- so muscle memory carries between the two sessions. New binds should follow
--- COSMIC where it has an equivalent action. Shell actions (launcher, lock,
--- screenshots, OSDs) go through Noctalia's IPC, `noctalia msg`.
+-- so muscle memory carries between sessions; new binds should follow COSMIC too.
 
 local noir = require("palette")
 
@@ -90,9 +88,7 @@ bind("M", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 bind("F11", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 bind("G", hl.dsp.window.float({ action = "toggle" }))
 bind("O", hl.dsp.layout("togglesplit"))
--- Stacking: Super+S turns the focused window into a stack (a Hyprland group),
--- or dissolves the stack it is in. Add windows by moving them onto it with
--- Super+Shift and a direction. Focus moves through its tabs first (settings.lua).
+-- Stacks are Hyprland groups; windows join by moving onto them (Super+Shift)
 bind("S", hl.dsp.group.toggle())
 bind("mouse:272", hl.dsp.window.drag(), { mouse = true })
 bind("mouse:273", hl.dsp.window.resize(), { mouse = true })
@@ -125,8 +121,7 @@ resize_mode("shrink", -1)
 bind("R", hl.dsp.submap("resize"))
 bind("SHIFT + R", hl.dsp.submap("shrink"))
 
--- While a resize mode is active, the focused window's border turns from the
--- Noir accent (settings.lua) to sage, and Noctalia shows a popup on entry
+-- A resize mode turns the focused border sage and shows an OSD on entry
 local modes = {
   resize = { icon = "arrows-maximize", label = "Resize" },
   shrink = { icon = "arrows-minimize", label = "Shrink" },
@@ -139,15 +134,12 @@ hl.on("keybinds.submap", function(name)
   end
 end)
 
--- Launcher: tap Super, or Super+/. Noctalia has no app library, so Super+A
--- opens the launcher too, which is set to an app grid (noctalia.nix); see
--- issue #31.
+-- Noctalia has no app library, so Super+A opens the launcher too (issue #31)
 hl.bind("SUPER + SUPER_L", noctalia("panel-toggle launcher"), { release = true })
 bind("slash", noctalia("panel-toggle launcher"))
 bind("A", noctalia("panel-toggle launcher"))
 
--- Control centre, otherwise opened from the mouse icon at the left of the
--- bar. COSMIC has no counterpart, so Super+C is a Hyprland-only bind.
+-- Hyprland only; COSMIC has no counterpart
 bind("C", noctalia("panel-toggle control-center"))
 
 -- Applications and session

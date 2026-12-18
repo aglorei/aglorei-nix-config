@@ -1,11 +1,6 @@
-# Everyday GUI apps. Services with no official Linux client run in Zen
-# instead of a third-party wrapper:
-#   - WhatsApp: https://web.whatsapp.com
-#   - Apple Music: https://music.apple.com (needs DRM, enabled in
-#     ./default.nix). Cider 2 (`pkgs.cider-2`) is the fallback if the web
-#     player falls short; it is paid, closed source, and third-party.
-# In COSMIC, Quick Web Apps (installed by modules/nixos/desktop/cosmic.nix)
-# can give either one its own window and launcher entry.
+# WhatsApp and Apple Music have no official Linux client, so they run in Zen
+# rather than a third-party wrapper. Cider 2 (`pkgs.cider-2`, paid and closed
+# source) is the fallback if Apple Music's web player falls short.
 {
   lib,
   pkgs,
@@ -35,14 +30,12 @@ in {
   programs.mpv = {
     enable = true;
     config = {
-      # VA-API decoding on the Intel GPU, falling back to software if unsupported
       hwdec = "auto-safe";
       vo = "gpu-next";
     };
   };
 
-  # home-manager owns mimeapps.list (see docs/adr/0009-zen-browser-from-community-flake.md),
-  # so default apps are declared here rather than chosen in a settings app.
+  # home-manager owns mimeapps.list, so a settings app can't change these
   xdg.mimeApps.defaultApplications =
     defaultsFor "mpv.desktop" [
       "audio/flac"

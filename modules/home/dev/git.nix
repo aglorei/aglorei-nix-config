@@ -17,8 +17,7 @@
 
   programs.git = {
     enable = true;
-    # Identity and signing are per person: home/aglorei/global.nix for my
-    # machines, ~/.config/git/config.local elsewhere (home/portable.nix)
+    # Identity and signing: home/aglorei/global.nix, or config.local (home/portable.nix)
     settings = {
       init.defaultBranch = "main";
       core = {
