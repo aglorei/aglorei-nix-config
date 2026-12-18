@@ -258,14 +258,18 @@ jobs:
             sed --regexp-extended \
               's/(^|[^[:alnum:]`])@([[:alnum:]-]+)/\1`@\2`/g' \
               artifacts/summary/summary.md
-            echo
-            echo "<details>"
-            echo "<summary>Package changes since ${BASELINE} (${COUNT})"
-            echo "</summary>"
-            echo
-            cat artifacts/package-diff/package-diff.md
-            echo
-            echo "</details>"
+            # The summary already says when nothing changed; an empty
+            # table adds nothing
+            if [ "${COUNT}" -gt 0 ]; then
+              echo
+              echo "<details>"
+              echo "<summary>Package changes since ${BASELINE} (${COUNT})"
+              echo "</summary>"
+              echo
+              cat artifacts/package-diff/package-diff.md
+              echo
+              echo "</details>"
+            fi
           } > body.md
 
           # Comments are capped at 65,536 characters; the run's summary
