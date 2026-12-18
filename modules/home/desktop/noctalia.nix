@@ -193,7 +193,7 @@ in {
       shell.launcher.app_grid = true;
 
       # Frosted by the layer rule in hyprland/settings.lua
-      shell.transparency_mode = "glass";
+      shell.panel.transparency_mode = "glass";
 
       notification.position = "top_right";
 
