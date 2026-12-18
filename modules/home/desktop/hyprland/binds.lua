@@ -47,7 +47,7 @@ for _, d in ipairs(directions) do
     bind("SHIFT + CTRL + " .. key, hl.dsp.window.move({ workspace = d.workspace }))
     bind("ALT + " .. key, hl.dsp.focus({ monitor = d.monitor }))
     bind("SHIFT + ALT + " .. key, move_to_monitor(d.monitor))
-    -- COSMIC has no default bind to move a workspace to another output
+    -- Hyprland only; COSMIC has no counterpart
     bind("CTRL + ALT + " .. key, hl.dsp.workspace.move({ monitor = d.monitor }))
   end
 end
