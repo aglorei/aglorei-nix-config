@@ -106,8 +106,8 @@ hl.config({
   },
 })
 
--- Noctalia asks for blur through ext-background-effect, which Hyprland
--- doesn't support, so its surfaces are blurred by namespace instead
+-- Noctalia's own blur request covers the whole bar even when it is
+-- transparent (off in noctalia.nix), so its surfaces are blurred here instead
 hl.layer_rule({
   match = { namespace = "^noctalia-(bar|panel|attached-panel|osd)" },
   blur = true,

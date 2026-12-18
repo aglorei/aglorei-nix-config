@@ -84,7 +84,9 @@ in {
         # Frosted by the layer rule in hyprland/settings.lua; matches the
         # opacity in the capsule helper below
         capsule_opacity = 0.85;
-        widget_spacing = 16;
+        # Blurred by the layer rule in hyprland/settings.lua instead
+        compositor_blur = false;
+        widget_spacing = 8;
         capsule_group = let
           capsule = id: members: {
             inherit id members;
@@ -103,12 +105,8 @@ in {
         ];
         start = [
           "control-center"
-          "battery"
-          "cpu"
-          "ram"
-          "temp"
-          "media"
-          "visualizer"
+          "group:system"
+          "group:now-playing"
         ];
         center = [
           "workspaces"
@@ -116,13 +114,9 @@ in {
         ];
         end = [
           "tray"
-          "network"
-          "bluetooth"
-          "volume"
-          "brightness"
-          "weather"
-          "date"
-          "clock"
+          "group:connectivity"
+          "group:levels"
+          "group:time"
         ];
       };
 
