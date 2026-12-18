@@ -177,8 +177,9 @@ jobs:
       - env:
           BASELINE: ${{ needs.package-diff.outputs.baseline }}
           COUNT: ${{ needs.package-diff.outputs.count }}
-          # A fine-grained PAT with only "Copilot Requests", if this
-          # repository's GITHUB_TOKEN can't bill Copilot; see the ADR
+          # GITHUB_TOKEN works on this repository. A COPILOT_GITHUB_TOKEN
+          # secret (a fine-grained PAT with only "Copilot Requests") would
+          # override it; see docs/concepts/copilot-cli-in-actions.md
           COPILOT_GITHUB_TOKEN: >-
             ${{ secrets.COPILOT_GITHUB_TOKEN || github.token }}
           PROMPT: |
