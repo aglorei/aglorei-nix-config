@@ -42,7 +42,6 @@ jobs:
 
       - uses: DeterminateSystems/nix-installer-action@v23
 
-      # Evaluates every NixOS configuration and module
       - run: nix flake check
 
       # flake check skips homeConfigurations; evaluating the macOS profile
@@ -51,15 +50,13 @@ jobs:
           nix eval --raw
           '.#homeConfigurations."aglorei@macbookpro".activationPackage.drvPath'
 
-      # Pure evaluation, so it runs with the placeholder user from
-      # home/portable.nix
+      # Pure, so with home/portable.nix's placeholder user
       - run: >-
           nix eval --raw
           '.#homeConfigurations.portable.activationPackage.drvPath'
 
-  # Builds armin's full system (#9), which flake check only evaluates. The
-  # closure manifest (one name-version per line) is what release.yml attaches
-  # to each release; see docs/adr/0019-*.md
+  # flake check only evaluates armin; release.yml attaches this closure
+  # manifest to each release (docs/adr/0019-*.md)
   nix-build-armin:
     needs: nix-flake-check
     runs-on: ubuntu-latest
@@ -87,10 +84,8 @@ jobs:
           path: armin-closure.txt
           retention-days: 7
 
-  # Builds the installer and rescue ISO on every trigger, so an update that
-  # breaks it fails before merge. Only pushes to main upload it: those are the
-  # only runs release.yml publishes, and each copy is ~1.5 GB.
-  # See docs/adr/0020-installer-iso-per-release.md
+  # Built on every trigger so breakage fails before merge, but uploaded
+  # (~1.5 GB) only from main, the only runs release.yml publishes
   nix-build-armin-installer:
     needs: nix-flake-check
     runs-on: ubuntu-latest

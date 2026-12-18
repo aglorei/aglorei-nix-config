@@ -3,8 +3,7 @@
 {
   programs.hyprland = {
     enable = true;
-    # UWSM runs Hyprland as a proper systemd user session, so services tied to
-    # graphical-session.target start and stop with it.
+    # Services tied to graphical-session.target start and stop with Hyprland
     withUWSM = true;
   };
 }

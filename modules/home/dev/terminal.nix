@@ -24,22 +24,18 @@
       else null;
     settings = {
       theme = "Noir";
-      # Mononoki lacks most symbols outside its Nerd Font icons (⏸ ⏵ ✳ ✔ ●);
-      # without an explicit fallback Ghostty picks Noto Emoji or Unifont, which
-      # render at the wrong size. JuliaMono covers them at a monospace width
-      # close to Mononoki's, so it is tried before any system fallback.
+      # Mononoki lacks most symbols outside its Nerd Font icons (⏸ ⏵ ✳ ✔ ●),
+      # and Ghostty's own fallbacks render them at the wrong size
       font-family = ["Mononoki Nerd Font Mono" "JuliaMono"];
       font-size = 11;
       background-opacity = 0.95;
       background-blur = 20;
-      # No title bar anywhere: hidden on macOS, GTK header bar off on COSMIC
-      # (window borders, shadow, and resize edges stay), none drawn by Hyprland
+      # No title bar on macOS or COSMIC; Hyprland draws none anyway
       macos-titlebar-style = "hidden";
       gtk-titlebar = false;
     };
   };
 
-  # A plain file rather than programs.ghostty.themes, which only takes Nix
-  # attrsets; vendored from cosmic-noir-theme (docs/adr/0013-noir-theme.md)
+  # A plain file rather than programs.ghostty.themes, which only takes Nix attrsets
   xdg.configFile."ghostty/themes/Noir".source = ./assets/ghostty/Noir;
 }

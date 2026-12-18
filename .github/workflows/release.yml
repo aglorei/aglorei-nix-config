@@ -1,12 +1,10 @@
 ---
 name: release
-# Named after the build run that triggered it (the commit or pull request
-# title), instead of the workflow name
+# The triggering commit's title instead of "release"
 run-name: ${{ github.event.workflow_run.display_title }}
 
-# Runs after build finishes, always from main's copy of this file, so a pull
-# request can't change what runs with write permissions. build stays
-# read-only; see
+# Runs from main's copy of this file, so a pull request can't change what
+# runs with write permissions; see
 # docs/adr/0019-build-armin-in-ci-and-publish-from-workflow-run.md
 on:
   workflow_run:
@@ -24,10 +22,8 @@ concurrency:
 
 jobs:
   release-please:
-    # Only green builds of pushes to this repository's main. The branches
-    # filter above matches by name alone, so a fork's pull request from its
-    # own "main" (or a scheduled run) would otherwise get through, and its
-    # artifacts must never reach a release.
+    # The branches filter matches by name alone, so a fork's pull request
+    # from its own "main" would otherwise get through to a release
     if: >-
       github.event.workflow_run.conclusion == 'success'
       && github.event.workflow_run.event == 'push'
@@ -42,17 +38,13 @@ jobs:
       pull-requests: write
 
     steps:
-      # Reads release-please-config.json and .release-please-manifest.json;
-      # see docs/adr/0017-release-please-and-dependabot-flake-updates.md
       - uses: googleapis/release-please-action@v5
 
-  # The next three jobs keep a "what matters" summary of package changes on
-  # the open release pull request (#45); publish copies it into the release
-  # notes. See docs/adr/0021-copilot-release-summaries.md
+  # The next three jobs keep a summary of package changes on the open release
+  # pull request; see docs/adr/0021-copilot-release-summaries.md
   #
-  # Diffs this build's closure manifest against the latest release's. Looks
-  # the pull request up by label rather than using release-please's output,
-  # which is empty when a push leaves the pull request's text unchanged.
+  # Finds the pull request by label: release-please's output is empty when a
+  # push leaves the pull request's text unchanged
   package-diff:
     needs: release-please
     runs-on: ubuntu-latest
@@ -91,9 +83,8 @@ jobs:
           fi
           gh run download "${RUN_ID}" --name armin-closure
 
-          # One row per package whose set of versions changed. The version
-          # starts at the first "-" followed by a digit, as in
-          # builtins.parseDrvName; unversioned paths are generated files.
+          # The version starts at the first "-" followed by a digit, as in
+          # builtins.parseDrvName; unversioned paths are generated files
           awk '
             function add(versions, line,   at, name, version) {
               at = match(line, /-[0-9]/)
@@ -177,9 +168,8 @@ jobs:
       - env:
           BASELINE: ${{ needs.package-diff.outputs.baseline }}
           COUNT: ${{ needs.package-diff.outputs.count }}
-          # GITHUB_TOKEN works on this repository. A COPILOT_GITHUB_TOKEN
-          # secret (a fine-grained PAT with only "Copilot Requests") would
-          # override it; see docs/concepts/copilot-cli-in-actions.md
+          # An optional secret overrides GITHUB_TOKEN; see
+          # docs/concepts/copilot-cli-in-actions.md
           COPILOT_GITHUB_TOKEN: >-
             ${{ secrets.COPILOT_GITHUB_TOKEN || github.token }}
           PROMPT: |
@@ -258,8 +248,7 @@ jobs:
             sed --regexp-extended \
               's/(^|[^[:alnum:]`])@([[:alnum:]-]+)/\1`@\2`/g' \
               artifacts/summary/summary.md
-            # The summary already says when nothing changed; an empty
-            # table adds nothing
+            # The summary already says when nothing changed
             if [ "${COUNT}" -gt 0 ]; then
               echo
               echo "<details>"
@@ -290,10 +279,9 @@ jobs:
             gh pr comment "${PR}" --body-file body.md
           fi
 
-  # Attaches build's artifacts to the release whose tag points at the commit
-  # that build ran on. Keyed on the tag rather than release-please's
-  # release_created output, so it is idempotent and a run for a different
-  # commit can't attach the wrong files.
+  # Attaches build's artifacts to the release tagged at build's commit. Keyed
+  # on the tag rather than release_created, so it is idempotent and can't
+  # attach another commit's files.
   publish:
     needs: release-please
     runs-on: ubuntu-latest
@@ -325,7 +313,7 @@ jobs:
         env:
           TAG: ${{ steps.release.outputs.tag }}
         run: |
-          # <name>-<version>[-<platform>], version without the tag's "v"
+          # <name>-<version>[-<platform>]
           version="${TAG#v}"
           manifest="armin-closure-${version}.txt"
           iso="armin-installer-${version}-x86_64-linux.iso"
@@ -351,12 +339,11 @@ jobs:
           mv artifacts/armin-installer/*.iso "${iso}"
           sha256sum "${iso}" > "${iso}.sha256"
 
-          # --clobber replaces anything a failed earlier attempt left behind
+          # Replaces anything a failed earlier attempt left behind
           gh release upload "${TAG}" --clobber \
             "${manifest}" "${iso}" "${iso}.sha256"
 
-      # Copies the release pull request's summary comment into the release
-      # notes, once; the comment's marker line stays as the record of it
+      # The marker line records that the summary was copied
       - if: steps.release.outputs.tag
         env:
           TAG: ${{ steps.release.outputs.tag }}

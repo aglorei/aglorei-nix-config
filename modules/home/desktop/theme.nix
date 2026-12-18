@@ -1,4 +1,3 @@
-# Noir desktop theming outside Noctalia; see docs/adr/0013-noir-theme.md.
 {pkgs, ...}: let
   # Kanagawa icons recolored to the Noir palette, from atraxsrc's
   # cosmic-icon-themes release (GPL-3.0). Not in nixpkgs.
@@ -20,8 +19,7 @@
     '';
   });
 in {
-  # Sets the icon theme for GTK apps in the Hyprland session (settings.ini
-  # and dconf). COSMIC picks its icons in its own Settings.
+  # For the Hyprland session; COSMIC picks its icons in its own Settings
   gtk = {
     enable = true;
     iconTheme = {

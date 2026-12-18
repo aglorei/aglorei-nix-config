@@ -46,8 +46,7 @@
       pkgs.terraform-docs
 
       # Utility
-      # On btrfs hosts, run with --one-file-system so impermanence bind
-      # mounts and the @nix subvolume aren't counted twice
+      # On btrfs hosts, use --one-file-system, or bind mounts count twice
       pkgs.dust
       pkgs.fd
       pkgs.jq

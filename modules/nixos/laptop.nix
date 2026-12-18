@@ -19,7 +19,6 @@
   hardware.bluetooth.enable = true;
   services.upower.enable = true;
   services.power-profiles-daemon.enable = true;
-  # Thunderbolt/USB4 device authorization
   services.hardware.bolt.enable = true;
 
   services.pipewire = {
