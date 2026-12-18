@@ -74,4 +74,6 @@
   # Lets prebuilt, non-Nix binaries (LazyVim's Mason LSPs, pip wheels, vendor
   # CLIs) find a dynamic linker. See docs/adr/0002-nixos-as-linux-distribution.md
   programs.nix-ld.enable = true;
+  # .NET binaries (e.g. Mason's marksman) dlopen ICU at startup and abort without it
+  programs.nix-ld.libraries = [pkgs.icu];
 }
