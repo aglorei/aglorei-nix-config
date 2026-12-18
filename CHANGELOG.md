@@ -1,6 +1,16 @@
 <!-- markdownlint-disable MD013 -->
 # Changelog
 
+## [1.1.1](https://github.com/aglorei/aglorei-nix-config/compare/v1.1.0...v1.1.1) (2026-12-17)
+
+
+### Dependencies
+
+* Bump home-manager from `2020811` to `3be7d9f` ([#62](https://github.com/aglorei/aglorei-nix-config/issues/62)) ([166c812](https://github.com/aglorei/aglorei-nix-config/commit/166c812617e415a356552637bef032ac3e22134f))
+* Bump nixos-hardware from `0837393` to `30df15c` ([#64](https://github.com/aglorei/aglorei-nix-config/issues/64)) ([06ad66b](https://github.com/aglorei/aglorei-nix-config/commit/06ad66b68b19ce1275c85a08df17519bb4adf9c4))
+* Bump nixpkgs from `4d32be5` to `ff8c166` ([#65](https://github.com/aglorei/aglorei-nix-config/issues/65)) ([bbf795e](https://github.com/aglorei/aglorei-nix-config/commit/bbf795efadd7fd4466ef272608abc2e0e13ae9ce))
+* Bump zen-browser from `3185a61` to `f9329a7` ([#63](https://github.com/aglorei/aglorei-nix-config/issues/63)) ([5e842a4](https://github.com/aglorei/aglorei-nix-config/commit/5e842a43c03237ea2232563a7d860574fb8b8637))
+
 ## [1.1.0](https://github.com/aglorei/aglorei-nix-config/compare/v1.0.0...v1.1.0) (2026-12-17)
 
 
