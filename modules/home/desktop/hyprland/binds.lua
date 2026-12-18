@@ -47,6 +47,8 @@ for _, d in ipairs(directions) do
     bind("SHIFT + CTRL + " .. key, hl.dsp.window.move({ workspace = d.workspace }))
     bind("ALT + " .. key, hl.dsp.focus({ monitor = d.monitor }))
     bind("SHIFT + ALT + " .. key, move_to_monitor(d.monitor))
+    -- Hyprland only; COSMIC has no counterpart
+    bind("CTRL + ALT + " .. key, hl.dsp.workspace.move({ monitor = d.monitor }))
   end
 end
 
