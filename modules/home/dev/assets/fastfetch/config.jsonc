@@ -1,4 +1,4 @@
-// Adapted from https://github.com/electrocrem/gits/blob/52ac5daf4e2c397c5df0420ec05d716f3f2b8086/home/.config/fastfetch/config.jsonc (MIT).
+// Adapted from electrocrem/gits (MIT).
 // Local changes: our own logo (WebP, so `kitty` rather than `kitty-direct`),
 // an `AGLOREI // <host>` title module, and Nix package counts. ANSI blue is
 // ember in the Noir terminal palette.
