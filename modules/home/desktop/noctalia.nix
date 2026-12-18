@@ -84,7 +84,7 @@ in {
         # Frosted by the layer rule in hyprland/settings.lua; matches the
         # opacity in the capsule helper below
         capsule_opacity = 0.85;
-        # Noctalia's own blur covers the whole bar, transparent or not
+        # Blurred by the layer rule in hyprland/settings.lua instead
         compositor_blur = false;
         widget_spacing = 8;
         capsule_group = let
@@ -103,7 +103,6 @@ in {
           (capsule "system" ["battery" "cpu" "ram" "temp"])
           (capsule "time" ["weather" "date" "clock"])
         ];
-        # Groups apply only where a lane names them as "group:<id>"
         start = [
           "control-center"
           "group:system"
