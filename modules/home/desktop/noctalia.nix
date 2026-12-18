@@ -81,7 +81,8 @@ in {
         background_opacity = 0.0;
         capsule = true;
         capsule_thickness = 1.0;
-        # Frosted by the layer rule in hyprland/settings.lua; keep groups in step
+        # Frosted by the layer rule in hyprland/settings.lua; matches the
+        # opacity in the capsule helper below
         capsule_opacity = 0.85;
         widget_spacing = 16;
         capsule_group = let
@@ -149,7 +150,6 @@ in {
         };
         workspaces = {
           type = "workspaces";
-          # label_source defaults to "id", the workspace number
           show_labels = true;
           focused_color = noir.orange;
           occupied_color = noir.fg;
