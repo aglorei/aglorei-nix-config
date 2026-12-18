@@ -33,7 +33,7 @@ Under **Settings → Desktop → Appearance**:
 
 ## 5. Wallpaper
 
-Under **Settings → Desktop → Wallpaper**, choose the image Noctalia uses, [`noir-motoko-kusanagi.webp`](../../modules/home/desktop/assets/wallpapers/noir-motoko-kusanagi.webp), from your clone of this repo. Don't pick a file from `~/Downloads`, where it is easily deleted.
+Under **Settings → Desktop → Wallpaper**, choose the image Noctalia uses, [`noir-abstract-isometric.webp`](../../modules/home/desktop/assets/wallpapers/noir-abstract-isometric.webp), from your clone of this repo. Don't pick a file from `~/Downloads`, where it is easily deleted.
 
 ## 6. Panel
 

@@ -229,7 +229,7 @@ in {
 
       wallpaper = {
         directory = "${./assets/wallpapers}";
-        default.path = "${./assets/wallpapers/noir-motoko-kusanagi.webp}";
+        default.path = "${./assets/wallpapers/noir-abstract-isometric.webp}";
       };
 
       # Keeps a place name out of this public repository
