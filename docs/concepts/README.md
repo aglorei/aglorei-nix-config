@@ -11,6 +11,7 @@ Short primers on the technologies this repo relies on: what each one is, how thi
 | [Impermanence](impermanence.md) | Starting from an empty root on every boot |
 | [keyd](keyd.md) | Key remapping below the compositor, for every session and the TTY |
 | [LUKS](luks.md) | Full-disk encryption beneath the filesystem |
+| [Nix binary caches](nix-binary-caches.md) | Downloading build outputs instead of compiling them, and what CI does when there's none |
 | [Nix flakes and generations](nix-flakes-and-generations.md) | How this repo becomes a running system, and how rollback works |
 | [NixOS ISO images](nixos-iso-images.md) | Building a bootable live or installer image from a NixOS configuration |
 | [release-please](release-please.md) | Turning Conventional Commits into a changelog and version numbers |
