@@ -1,6 +1,15 @@
 <!-- markdownlint-disable MD013 -->
 # Changelog
 
+## [1.2.1](https://github.com/aglorei/aglorei-nix-config/compare/v1.2.0...v1.2.1) (2026-12-19)
+
+
+### Dependencies
+
+* Bump nixpkgs from `ff8c166` to `58ac2f0` ([#86](https://github.com/aglorei/aglorei-nix-config/issues/86)) ([3065b84](https://github.com/aglorei/aglorei-nix-config/commit/3065b84375ea1301af7be8a01d99d0030c376986))
+* Bump nixpkgs-unstable from `a349d4b` to `39b5f66` ([#85](https://github.com/aglorei/aglorei-nix-config/issues/85)) ([b2d5633](https://github.com/aglorei/aglorei-nix-config/commit/b2d56338bcc6d44084441fd1ec0e5972217d5f81))
+* Bump zen-browser from `f9329a7` to `bfaa648` ([#87](https://github.com/aglorei/aglorei-nix-config/issues/87)) ([d92bbc7](https://github.com/aglorei/aglorei-nix-config/commit/d92bbc76987b80be0ef1bab4fd461411452c1d85))
+
 ## [1.2.0](https://github.com/aglorei/aglorei-nix-config/compare/v1.1.1...v1.2.0) (2026-12-19)
 
 
