@@ -67,8 +67,8 @@ jobs:
 
       - uses: DeterminateSystems/nix-installer-action@v23
 
-      # Terraform is unfree, so cache.nixos.org never has it prebuilt; keep
-      # its output in the Actions cache instead (docs/adr/0022-*.md)
+      # Terraform is unfree, so cache.nixos.org never has it prebuilt
+      # (docs/adr/0022-*.md)
       - id: terraform
         run: >-
           echo "out=$(nix eval --raw
@@ -94,7 +94,6 @@ jobs:
           '.#nixosConfigurations.armin.config.system.build.toplevel')"
           >> "$GITHUB_OUTPUT"
 
-      # actions/cache saves the directory when the job ends
       - if: steps.terraform-cache.outputs.cache-hit != 'true'
         run: >-
           nix copy --to 'file://${{ runner.temp }}/nix-cache'
