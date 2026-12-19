@@ -46,7 +46,7 @@
       pkgs.terraform-docs
 
       # Utility
-      # On btrfs hosts, use --one-file-system, or bind mounts count twice
+      # On btrfs hosts, use --limit-filesystem, or bind mounts count twice
       pkgs.dust
       pkgs.fd
       pkgs.jq
