@@ -1,6 +1,26 @@
 <!-- markdownlint-disable MD013 -->
 # Changelog
 
+## [1.2.0](https://github.com/aglorei/aglorei-nix-config/compare/v1.1.1...v1.2.0) (2026-12-19)
+
+
+### Features
+
+* Adopt the GitS fastfetch layout with a Noir logo ([#88](https://github.com/aglorei/aglorei-nix-config/issues/88)) ([a9664bc](https://github.com/aglorei/aglorei-nix-config/commit/a9664bc8262185d1b7de7063f1cb751ef17ef0c9))
+* Bind moving a workspace to another monitor ([#81](https://github.com/aglorei/aglorei-nix-config/issues/81)) ([390c549](https://github.com/aglorei/aglorei-nix-config/commit/390c5493e9e41cd532dc6eabac89cb515b1db3be))
+* Draw the Noctalia bar as pills with numbered workspaces ([#80](https://github.com/aglorei/aglorei-nix-config/issues/80)) ([50cb45c](https://github.com/aglorei/aglorei-nix-config/commit/50cb45ce844532cb3313e499ce15bb2adf8b531c))
+* Install dust ([#72](https://github.com/aglorei/aglorei-nix-config/issues/72)) ([33ebb2a](https://github.com/aglorei/aglorei-nix-config/commit/33ebb2a97e31c40585778522451a724d10d01792))
+* Replace the fastfetch logo and align its keys ([#90](https://github.com/aglorei/aglorei-nix-config/issues/90)) ([0f91a40](https://github.com/aglorei/aglorei-nix-config/commit/0f91a40c3969cc830a3cc3a15e365953c75ca959))
+
+
+### Bug Fixes
+
+* Correct dust's filesystem flag in the packages comment ([#89](https://github.com/aglorei/aglorei-nix-config/issues/89)) ([2880d73](https://github.com/aglorei/aglorei-nix-config/commit/2880d731396ee3b744d048c975a7d505adbe0852))
+* Hide the empty package table in the release summary ([#70](https://github.com/aglorei/aglorei-nix-config/issues/70)) ([b62fb11](https://github.com/aglorei/aglorei-nix-config/commit/b62fb11d97e14bae3b0a4d4a0523fd09224ff4f7))
+* Move Noctalia's glass mode to shell.panel ([#83](https://github.com/aglorei/aglorei-nix-config/issues/83)) ([c9694fb](https://github.com/aglorei/aglorei-nix-config/commit/c9694fbad28ef5b03acc22024e7a88b7bf661649))
+* Provide ICU to nix-ld so Mason's marksman starts ([#69](https://github.com/aglorei/aglorei-nix-config/issues/69)) ([faca7d8](https://github.com/aglorei/aglorei-nix-config/commit/faca7d885955b92fa9b35ef849bb8eb9caa5c509))
+* Remove the faint Noctalia bar strip and apply capsule groups ([#82](https://github.com/aglorei/aglorei-nix-config/issues/82)) ([ff20aa8](https://github.com/aglorei/aglorei-nix-config/commit/ff20aa88a6a001359b92c7da437ec9a865cb3fee))
+
 ## [1.1.1](https://github.com/aglorei/aglorei-nix-config/compare/v1.1.0...v1.1.1) (2026-12-17)
 
 
