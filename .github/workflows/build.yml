@@ -67,6 +67,13 @@ jobs:
 
       - uses: DeterminateSystems/nix-installer-action@v23
 
+      # Terraform is unfree, so cache.nixos.org never has it prebuilt
+      # (docs/adr/0022-*.md)
+      - uses: DeterminateSystems/magic-nix-cache-action@v15
+        with:
+          use-flakehub: false
+          use-gha-cache: true
+
       - id: build
         run: >-
           echo "toplevel=$(nix build --no-link --print-out-paths
