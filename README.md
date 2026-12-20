@@ -1,6 +1,13 @@
 <!-- markdownlint-disable MD013 -->
 # aglorei-nix-config
 
+[![build](https://github.com/aglorei/aglorei-nix-config/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/aglorei/aglorei-nix-config/actions/workflows/build.yml?query=branch%3Amain)
+[![Latest release](https://img.shields.io/github/v/release/aglorei/aglorei-nix-config)](https://github.com/aglorei/aglorei-nix-config/releases/latest)
+[![NixOS channel](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Faglorei%2Faglorei-nix-config%2Fmain%2Fflake.lock&query=%24.nodes.nixpkgs.original.ref&label=channel&logo=nixos&logoColor=white&color=5277C3)](flake.lock)
+[![Built with Nix](https://img.shields.io/badge/built%20with-nix-5277C3?logo=nixos&logoColor=white)](https://builtwithnix.org)
+[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org/)
+[![License: MIT](https://img.shields.io/github/license/aglorei/aglorei-nix-config)](LICENSE)
+
 Declarative configuration for my machines, built with [Nix flakes](https://nixos.wiki/wiki/Flakes), [NixOS](https://nixos.org/), and [home-manager](https://github.com/nix-community/home-manager).
 
 | Host | Platform | What it gets |
@@ -54,3 +61,7 @@ Each kind of question has one home:
 | **Where** does this live / what does this code do? | `README.md` files in each directory, plus comments in the Nix files |
 
 Conventions for code, commits, and docs are in [`docs/style.md`](docs/style.md).
+
+## License
+
+MIT; see [`LICENSE`](LICENSE).
