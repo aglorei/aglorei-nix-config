@@ -41,7 +41,9 @@
       # SCM
       pkgs.pre-commit
 
-      # Terraform
+      # Terraform / OpenTofu
+      # terraform stays until repositories finish moving to OpenTofu (#96)
+      pkgs.opentofu
       pkgs.terraform
       pkgs.terraform-docs
 
