@@ -1,7 +1,7 @@
 <!-- markdownlint-disable MD013 -->
 # 0022. Cache terraform's build output in CI with `actions/cache`
 
-- **Status:** Accepted
+- **Status:** Superseded by [0023](0023-replace-terraform-with-opentofu.md)
 - **Date:** 2026-12-19
 
 ## Context

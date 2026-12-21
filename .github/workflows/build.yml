@@ -67,37 +67,11 @@ jobs:
 
       - uses: DeterminateSystems/nix-installer-action@v23
 
-      # Terraform is unfree, so cache.nixos.org never has it prebuilt
-      # (docs/adr/0022-*.md)
-      - id: terraform
-        run: >-
-          echo "out=$(nix eval --raw
-          '.#nixosConfigurations.armin.pkgs.terraform.outPath')"
-          >> "$GITHUB_OUTPUT"
-
-      - id: terraform-cache
-        uses: actions/cache@v6
-        with:
-          path: ${{ runner.temp }}/nix-cache
-          key: terraform-${{ steps.terraform.outputs.out }}
-
-      # The file:// store is unsigned
-      - if: steps.terraform-cache.outputs.cache-hit == 'true'
-        run: >-
-          nix copy --no-check-sigs
-          --from 'file://${{ runner.temp }}/nix-cache'
-          '${{ steps.terraform.outputs.out }}'
-
       - id: build
         run: >-
           echo "toplevel=$(nix build --no-link --print-out-paths
           '.#nixosConfigurations.armin.config.system.build.toplevel')"
           >> "$GITHUB_OUTPUT"
-
-      - if: steps.terraform-cache.outputs.cache-hit != 'true'
-        run: >-
-          nix copy --to 'file://${{ runner.temp }}/nix-cache'
-          '${{ steps.terraform.outputs.out }}'
 
       - run: >-
           nix path-info --recursive '${{ steps.build.outputs.toplevel }}'
