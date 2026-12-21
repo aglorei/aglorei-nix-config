@@ -41,7 +41,8 @@
       # SCM
       pkgs.pre-commit
 
-      # Terraform
+      # Terraform / OpenTofu
+      pkgs.opentofu
       pkgs.terraform
       pkgs.terraform-docs
 

@@ -9,7 +9,7 @@ Every Nix store path is named by a hash of everything that went into building it
 
 ## How this repo uses it
 
-Machines use cache.nixos.org only. The laptop and the macOS profile compile terraform once after each nixpkgs bump.
+Machines use cache.nixos.org only. The laptop and the macOS profile compile terraform once after each nixpkgs bump. OpenTofu (MPL), installed alongside it while repositories migrate, is free, so it substitutes like the rest of the closure.
 
 In CI, `nix-build-armin` in [`build.yml`](../../.github/workflows/build.yml) keeps a one-package binary cache for terraform. After a build, `nix copy --to file://...` writes terraform's closure to a directory as a binary cache, and [`actions/cache`](https://github.com/actions/cache) saves that directory under a key made from terraform's store path. The next run with the same nixpkgs restores the directory and imports it with `nix copy --from`, so Nix never needs to build terraform. Actions cache scoping applies: a pull request reads what `main` saved, but what it saves is visible only to itself. Rationale: [ADR 0022](../adr/0022-cache-terraform-in-ci-with-actions-cache.md).
 
