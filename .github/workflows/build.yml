@@ -21,9 +21,9 @@ concurrency:
   group: build-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# Job names are required status checks on main; renaming one means
+# updating the default-branch ruleset too.
 jobs:
-  # Job name is a required status check on main; renaming it means
-  # updating the default-branch ruleset too.
   yamllint:
     runs-on: ubuntu-latest
 
