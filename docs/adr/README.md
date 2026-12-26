@@ -26,6 +26,7 @@ An ADR captures one decision: the situation that forced it, what was chosen, wha
 | [0019](0019-build-armin-in-ci-and-publish-from-workflow-run.md) | Build armin in CI; publish release assets from a `workflow_run` handoff | Accepted |
 | [0020](0020-installer-iso-per-release.md) | Attach an installer and rescue ISO to each release | Accepted |
 | [0021](0021-copilot-release-summaries.md) | Summarize each release's package changes with Copilot | Accepted |
-| [0022](0022-cache-terraform-in-ci-with-actions-cache.md) | Cache terraform's build output in CI with `actions/cache` | Accepted |
+| [0022](0022-cache-terraform-in-ci-with-actions-cache.md) | Cache terraform's build output in CI with `actions/cache` | Superseded by 0023 |
+| [0023](0023-replace-terraform-with-opentofu.md) | Replace terraform with OpenTofu | Accepted |
 
 New ADRs copy [`template.md`](template.md) and take the next number. Accepted ADRs are not rewritten; a changed decision gets a new ADR marked "Supersedes NNNN", and the old one's status changes to "Superseded by NNNN".
