@@ -1,6 +1,22 @@
 <!-- markdownlint-disable MD013 -->
 # Changelog
 
+## [1.3.0](https://github.com/aglorei/aglorei-nix-config/compare/v1.2.1...v1.3.0) (2026-12-26)
+
+
+### Features
+
+* Add opentofu alongside terraform ([#99](https://github.com/aglorei/aglorei-nix-config/issues/99)) ([61f7e93](https://github.com/aglorei/aglorei-nix-config/commit/61f7e93b5c85b4ed7afdb2ab640d4c35428840db))
+
+
+### Dependencies
+
+* Bump impermanence from `fa627f4` to `2d2055b` ([#103](https://github.com/aglorei/aglorei-nix-config/issues/103)) ([86a0fc9](https://github.com/aglorei/aglorei-nix-config/commit/86a0fc975e43b17390282fa85f2b8eb77cea4b6d))
+* Bump nixos-hardware from `30df15c` to `aad6797` ([#104](https://github.com/aglorei/aglorei-nix-config/issues/104)) ([44d0789](https://github.com/aglorei/aglorei-nix-config/commit/44d07892c18dbcba9d1939cdef0e1304298d62a4))
+* Bump nixpkgs from `58ac2f0` to `1fbe61b` ([#106](https://github.com/aglorei/aglorei-nix-config/issues/106)) ([4b0442a](https://github.com/aglorei/aglorei-nix-config/commit/4b0442a5e8c6784e185ec83278f83429237ca14e))
+* Bump nixpkgs-unstable from `39b5f66` to `23bf328` ([#105](https://github.com/aglorei/aglorei-nix-config/issues/105)) ([55e343b](https://github.com/aglorei/aglorei-nix-config/commit/55e343b27c763593e80b0592c4efc7ce049cbacc))
+* Bump zen-browser from `bfaa648` to `e88cbfb` ([#107](https://github.com/aglorei/aglorei-nix-config/issues/107)) ([6e9debd](https://github.com/aglorei/aglorei-nix-config/commit/6e9debdf1981d963807bafc13825fe64717e03e2))
+
 ## [1.2.1](https://github.com/aglorei/aglorei-nix-config/compare/v1.2.0...v1.2.1) (2026-12-19)
 
 
