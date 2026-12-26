@@ -1,6 +1,13 @@
 <!-- markdownlint-disable MD013 -->
 # Changelog
 
+## [1.3.0](https://github.com/aglorei/aglorei-nix-config/compare/v1.2.1...v1.3.0) (2026-12-26)
+
+
+### Features
+
+* Add opentofu alongside terraform ([#99](https://github.com/aglorei/aglorei-nix-config/issues/99)) ([61f7e93](https://github.com/aglorei/aglorei-nix-config/commit/61f7e93b5c85b4ed7afdb2ab640d4c35428840db))
+
 ## [1.2.1](https://github.com/aglorei/aglorei-nix-config/compare/v1.2.0...v1.2.1) (2026-12-19)
 
 
